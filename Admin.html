@@ -1,0 +1,2573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — New Karnataka Hotel Family Restaurant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #c2410c;
+      --primary-hover: #9a3412;
+      --primary-soft: #fff7ed;
+      --primary-border: #fed7aa;
+      --sidebar-bg: #111827;
+      --sidebar-hover: #1f2937;
+      --sidebar-text: #d1d5db;
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --info: #2563eb;
+      --info-soft: #eff6ff;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 14px rgba(17, 24, 39, 0.04);
+      --shadow-lg: 0 12px 32px rgba(17, 24, 39, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ---------- LOGIN SCREEN ---------- */
+    .auth-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at top left, rgba(194, 65, 12, 0.16), transparent 42%),
+        radial-gradient(circle at bottom right, rgba(217, 119, 6, 0.16), transparent 40%),
+        #0f172a;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 430px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 36px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ea580c, #9a3412);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      box-shadow: 0 8px 18px rgba(194, 65, 12, 0.35);
+      flex-shrink: 0;
+    }
+
+    .auth-card h1 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .auth-card .subtitle {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 6px;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.14);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.2s, opacity 0.2s;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #047857; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-outline:hover { background: #f9fafb; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
+    .btn-block { width: 100%; padding: 12px 16px; }
+
+    .alert-error {
+      background: var(--danger-soft);
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .auth-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ---------- APP SHELL ---------- */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 268px;
+      background: var(--sidebar-bg);
+      color: var(--sidebar-text);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-header {
+      padding: 20px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .sidebar-brand .brand-logo {
+      width: 40px;
+      height: 40px;
+      font-size: 1rem;
+      border-radius: 11px;
+    }
+
+    .sidebar-brand-text {
+      min-width: 0;
+    }
+
+    .sidebar-brand-text .title {
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-brand-text .sub {
+      color: #9ca3af;
+      font-size: 0.72rem;
+      margin-top: 2px;
+    }
+
+    .sidebar-close {
+      display: none;
+      background: transparent;
+      border: none;
+      color: #9ca3af;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .nav-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: none;
+      background: transparent;
+      color: #d1d5db;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .nav-item:hover {
+      background: var(--sidebar-hover);
+      color: #fff;
+    }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, #ea580c, #c2410c);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.3);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .nav-badge {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .admin-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .admin-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #374151;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .admin-meta {
+      min-width: 0;
+    }
+
+    .admin-meta .role {
+      font-size: 0.78rem;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .admin-meta .email {
+      font-size: 0.72rem;
+      color: #9ca3af;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 35;
+    }
+
+    /* ---------- MAIN CONTENT ---------- */
+    .main-area {
+      flex: 1;
+      margin-left: 268px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: #f3f4f6;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    .page-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .page-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .upi-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: #9a3412;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      max-width: 100%;
+    }
+
+    .upi-chip span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 220px;
+    }
+
+    .content {
+      padding: 24px;
+      flex: 1;
+    }
+
+    /* ---------- STATS & CARDS ---------- */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(229, 231, 235, 0.7);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 6px;
+      line-height: 1.1;
+    }
+
+    .stat-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .icon-orange { background: #fff7ed; color: #c2410c; }
+    .icon-green { background: #ecfdf5; color: #059669; }
+    .icon-blue { background: #eff6ff; color: #2563eb; }
+    .icon-purple { background: #f5f3ff; color: #7c3aed; }
+    .icon-amber { background: #fffbeb; color: #d97706; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(229, 231, 235, 0.75);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-body {
+      padding: 18px 20px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .toolbar .form-control {
+      width: auto;
+      min-width: 180px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    /* ---------- TABLES ---------- */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f9fafb;
+      color: #4b5563;
+      font-weight: 700;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tbody tr:hover {
+      background: #fafafa;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cell-main {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cell-sub {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* ---------- BADGES ---------- */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-success { background: var(--success-soft); color: #065f46; }
+    .badge-warning { background: var(--warning-soft); color: #92400e; }
+    .badge-danger { background: var(--danger-soft); color: #991b1b; }
+    .badge-info { background: var(--info-soft); color: #1e40af; }
+    .badge-gray { background: #f3f4f6; color: #4b5563; }
+    .badge-orange { background: var(--primary-soft); color: #9a3412; }
+
+    /* ---------- PROGRESS / BARS ---------- */
+    .bar-item {
+      margin-bottom: 14px;
+    }
+
+    .bar-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: #f3f4f6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ea580c, #f59e0b);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* ---------- NOTIFICATIONS ---------- */
+    .notif-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .notif-msg {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .notif-time {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    /* ---------- PAYMENT SCREENSHOT PREVIEW ---------- */
+    .shot-thumb-box {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f172a;
+      margin-top: 8px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .shot-thumb-box img {
+      width: 100%;
+      max-height: 190px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .shot-thumb-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      text-align: center;
+    }
+
+    .shot-full-wrap {
+      background: #0f172a;
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .shot-full-wrap img {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* ---------- EMPTY STATE ---------- */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+
+    .empty-state .emoji {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+
+    /* ---------- MODAL ---------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 2;
+    }
+
+    .modal-header h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      border: none;
+      background: #f3f4f6;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: sticky;
+      bottom: 0;
+      background: #fff;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .detail-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .detail-box .k {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .detail-box .v {
+      font-size: 0.88rem;
+      color: var(--text);
+      font-weight: 600;
+      margin-top: 3px;
+      word-break: break-word;
+    }
+
+    .order-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.88rem;
+    }
+
+    .order-item-row:last-child {
+      border-bottom: none;
+    }
+
+    /* ---------- TOAST ---------- */
+    .toast-container {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: calc(100vw - 36px);
+    }
+
+    .toast {
+      background: #111827;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideIn 0.22s ease;
+    }
+
+    .toast.success { background: #065f46; }
+    .toast.error { background: #991b1b; }
+
+    @keyframes slideIn {
+      from { transform: translateY(12px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ---------- MENU PREVIEW ---------- */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .menu-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .menu-card img {
+      width: 100%;
+      height: 115px;
+      object-fit: cover;
+      background: #f3f4f6;
+      display: block;
+    }
+
+    .menu-card-body {
+      padding: 10px;
+    }
+
+    .menu-card-title {
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .menu-card-price {
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 960px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; }
+      .sidebar-close { display: block; }
+      .main-area { margin-left: 0; }
+      .menu-toggle { display: inline-flex; }
+      .upi-chip { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .content { padding: 14px; }
+      .topbar { padding: 12px 14px; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .auth-card { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= LOGIN SCREEN ================= -->
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-badge">
+        <div class="brand-logo">NK</div>
+        <div>
+          <div style="font-size:0.74rem;font-weight:700;color:#c2410c;text-transform:uppercase;letter-spacing:0.06em;">Admin Console</div>
+          <div style="font-size:0.86rem;font-weight:700;color:#111827;">New Karnataka Hotel Family Restaurant</div>
+        </div>
+      </div>
+
+      <h1>Administrator Sign In</h1>
+      <p class="subtitle">Sign in using the pre-created Admin email and password from Firebase Authentication Console.</p>
+
+      <div id="loginError" class="alert-error hidden"></div>
+
+      <form id="loginForm" autocomplete="on">
+        <div class="form-group">
+          <label for="adminEmail">Admin Email</label>
+          <input type="email" id="adminEmail" class="form-control" placeholder="admin@newkarnatakahotel.com" required />
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" class="form-control" placeholder="Enter password" required />
+        </div>
+        <button type="submit" id="loginBtn" class="btn btn-primary btn-block">Sign In to Dashboard</button>
+      </form>
+
+      <div class="auth-footer">
+        Online Payment UPI: <strong>ppr.11213.20042023.00006301@cnrb</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN APP SHELL ================= -->
+  <div id="appShell" class="app-shell hidden">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-logo">NK</div>
+          <div class="sidebar-brand-text">
+            <div class="title">New Karnataka Hotel</div>
+            <div class="sub">Family Restaurant • Admin</div>
+          </div>
+        </div>
+        <button id="sidebarClose" class="sidebar-close" aria-label="Close menu">&times;</button>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-tab="dashboard">
+          <span class="nav-left"><span>📊</span><span>Dashboard</span></span>
+        </button>
+        <button class="nav-item" data-tab="restaurants">
+          <span class="nav-left"><span>🍽️</span><span>Restaurants</span></span>
+          <span class="nav-badge hidden" id="badgePendingRest">0</span>
+        </button>
+        <button class="nav-item" data-tab="delivery">
+          <span class="nav-left"><span>🛵</span><span>Delivery Partners</span></span>
+          <span class="nav-badge hidden" id="badgePendingDel">0</span>
+        </button>
+        <button class="nav-item" data-tab="customers">
+          <span class="nav-left"><span>👥</span><span>Customers</span></span>
+        </button>
+        <button class="nav-item" data-tab="orders">
+          <span class="nav-left"><span>📦</span><span>Manage Orders</span></span>
+          <span class="nav-badge hidden" id="badgeActiveOrders">0</span>
+        </button>
+        <button class="nav-item" data-tab="notifications">
+          <span class="nav-left"><span>🔔</span><span>Notifications</span></span>
+        </button>
+        <button class="nav-item" data-tab="reports">
+          <span class="nav-left"><span>📈</span><span>Reports & UPI</span></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-profile">
+          <div class="admin-avatar">A</div>
+          <div class="admin-meta">
+            <div class="role">Administrator</div>
+            <div class="email" id="adminEmailLabel">—</div>
+          </div>
+        </div>
+        <button id="logoutBtn" class="btn btn-outline btn-block" style="background:#1f2937;color:#fff;border-color:#374151;">
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggle" class="menu-toggle" aria-label="Open menu">☰</button>
+          <div>
+            <div class="page-title" id="pageTitle">Dashboard</div>
+            <div class="page-sub" id="pageSub">Live overview of New Karnataka Hotel Family Restaurant</div>
+          </div>
+        </div>
+        <button type="button" class="upi-chip" id="copyUpiTop" title="Click to copy UPI ID">
+          <span>UPI: ppr.11213.20042023.00006301@cnrb</span>
+          <span>📋</span>
+        </button>
+      </header>
+
+      <div class="content">
+        <!-- ===== DASHBOARD TAB ===== -->
+        <section id="tab-dashboard" class="tab-panel">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Total UPI Revenue</div>
+                <div class="stat-value" id="statRevenue">₹0</div>
+                <div class="stat-note">Excluding cancelled orders</div>
+              </div>
+              <div class="stat-icon icon-green">💰</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Total Orders</div>
+                <div class="stat-value" id="statOrders">0</div>
+                <div class="stat-note" id="statOrdersNote">0 active</div>
+              </div>
+              <div class="stat-icon icon-orange">📦</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Restaurants</div>
+                <div class="stat-value" id="statRestaurants">0</div>
+                <div class="stat-note" id="statRestaurantsNote">0 pending approval</div>
+              </div>
+              <div class="stat-icon icon-purple">🍽️</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Delivery Partners</div>
+                <div class="stat-value" id="statDelivery">0</div>
+                <div class="stat-note" id="statDeliveryNote">0 online • 0 pending</div>
+              </div>
+              <div class="stat-icon icon-amber">🛵</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Customers</div>
+                <div class="stat-value" id="statCustomers">0</div>
+                <div class="stat-note">Registered accounts</div>
+              </div>
+              <div class="stat-icon icon-blue">👥</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Pending Approvals</div>
+                <span class="badge badge-warning" id="dashPendingTotal">0 pending</span>
+              </div>
+              <div class="card-body" id="dashPendingList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Order Status Breakdown</div>
+              </div>
+              <div class="card-body" id="dashStatusBars"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Recent Orders</div>
+              <button class="btn btn-outline btn-sm" data-goto="orders">View All Orders →</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Restaurant</th>
+                    <th>Amount & Payment</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                  </tr>
+                </thead>
+                <tbody id="dashRecentOrders"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== RESTAURANTS TAB ===== -->
+        <section id="tab-restaurants" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Restaurant Partners</div>
+              <div class="toolbar">
+                <input type="text" id="restSearch" class="form-control" placeholder="Search name, cuisine, email..." />
+                <select id="restFilter" class="form-control">
+                  <option value="ALL">All Statuses</option>
+                  <option value="PENDING">Pending Approval</option>
+                  <option value="APPROVED">Approved</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Restaurant</th>
+                    <th>Cuisine</th>
+                    <th>Address</th>
+                    <th>Menu Items</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="restaurantsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== DELIVERY PARTNERS TAB ===== -->
+        <section id="tab-delivery" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Delivery Partners</div>
+              <div class="toolbar">
+                <input type="text" id="delSearch" class="form-control" placeholder="Search name, phone, vehicle..." />
+                <select id="delFilter" class="form-control">
+                  <option value="ALL">All Partners</option>
+                  <option value="PENDING">Pending Approval</option>
+                  <option value="APPROVED">Approved</option>
+                  <option value="ONLINE">Online Now</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Delivery Partner</th>
+                    <th>Phone</th>
+                    <th>Vehicle</th>
+                    <th>Availability</th>
+                    <th>Approval</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="deliveryTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== CUSTOMERS TAB ===== -->
+        <section id="tab-customers" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Registered Customers</div>
+              <div class="toolbar">
+                <input type="text" id="custSearch" class="form-control" placeholder="Search name, email, phone..." />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>Delivery Address</th>
+                    <th>Orders</th>
+                    <th>Total Spent (UPI)</th>
+                  </tr>
+                </thead>
+                <tbody id="customersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== ORDERS TAB ===== -->
+        <section id="tab-orders" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Manage Orders</div>
+              <div class="toolbar">
+                <input type="text" id="orderSearch" class="form-control" placeholder="Order ID, customer, phone..." />
+                <select id="orderStatusFilter" class="form-control">
+                  <option value="ALL">All Statuses</option>
+                  <option value="PLACED">PLACED</option>
+                  <option value="ACCEPTED">ACCEPTED</option>
+                  <option value="PREPARING">PREPARING</option>
+                  <option value="READY_FOR_PICKUP">READY_FOR_PICKUP</option>
+                  <option value="PICKED_UP">PICKED_UP</option>
+                  <option value="OUT_FOR_DELIVERY">OUT_FOR_DELIVERY</option>
+                  <option value="DELIVERED">DELIVERED</option>
+                  <option value="CANCELLED">CANCELLED</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Restaurant</th>
+                    <th>Payment & Proof</th>
+                    <th>Delivery Partner</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== NOTIFICATIONS TAB ===== -->
+        <section id="tab-notifications" class="tab-panel hidden">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Broadcast Notification</div>
+              </div>
+              <div class="card-body">
+                <form id="notifForm">
+                  <div class="form-group">
+                    <label for="notifMessage">Announcement Message</label>
+                    <textarea id="notifMessage" class="form-control" rows="4" placeholder="Write an update or announcement saved to /admin/notifications..." required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary" id="sendNotifBtn">Publish Notification</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Published Notifications</div>
+                <span class="badge badge-gray" id="notifCount">0 total</span>
+              </div>
+              <div class="card-body" id="notifList" style="max-height:460px;overflow-y:auto;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== REPORTS TAB ===== -->
+        <section id="tab-reports" class="tab-panel hidden">
+          <div class="card" style="background:linear-gradient(135deg,#fff7ed,#ffedd5);border-color:#fed7aa;">
+            <div class="card-body" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+              <div>
+                <div style="font-size:0.78rem;font-weight:700;color:#9a3412;text-transform:uppercase;letter-spacing:0.05em;">Online Payment Only • Official UPI ID</div>
+                <div style="font-size:1.15rem;font-weight:800;color:#7c2d12;margin-top:4px;word-break:break-all;">ppr.11213.20042023.00006301@cnrb</div>
+              </div>
+              <div class="actions-row">
+                <button class="btn btn-primary btn-sm" id="copyUpiBtn">Copy UPI ID</button>
+                <button class="btn btn-outline btn-sm" id="exportCsvBtn">Export Orders CSV</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Delivered UPI Total</div>
+                <div class="stat-value" id="repDeliveredTotal">₹0</div>
+                <div class="stat-note" id="repDeliveredCount">0 delivered orders</div>
+              </div>
+              <div class="stat-icon icon-green">✅</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">In-Progress UPI Total</div>
+                <div class="stat-value" id="repActiveTotal">₹0</div>
+                <div class="stat-note" id="repActiveCount">0 active orders</div>
+              </div>
+              <div class="stat-icon icon-blue">⏳</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Cancelled Orders Value</div>
+                <div class="stat-value" id="repCancelledTotal">₹0</div>
+                <div class="stat-note" id="repCancelledCount">0 cancelled orders</div>
+              </div>
+              <div class="stat-icon icon-orange">✖️</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Average Order Value</div>
+                <div class="stat-value" id="repAvgOrder">₹0</div>
+                <div class="stat-note">Active + delivered orders</div>
+              </div>
+              <div class="stat-icon icon-purple">📊</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Top Performing Restaurants</div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Restaurant</th>
+                    <th>Cuisine</th>
+                    <th>Valid Orders</th>
+                    <th>Delivered</th>
+                    <th>UPI Revenue</th>
+                  </tr>
+                </thead>
+                <tbody id="topRestaurantsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= MODAL ================= -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modalTitle">Details</h3>
+        <button id="modalClose" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- ================= TOASTS ================= -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      update,
+      push,
+      remove,
+      set
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+
+    // 🔧 REPLACE WITH YOUR FIREBASE PROJECT CONFIG
+    const firebaseConfig = {
+  apiKey: "AIzaSyCAB3X6Yp7ZdrljRO8jYpznPuskQWw5zcw",
+  authDomain: "nkh01-40207.firebaseapp.com",
+  databaseURL: "https://nkh01-40207-default-rtdb.firebaseio.com",
+  projectId: "nkh01-40207",
+  storageBucket: "nkh01-40207.firebasestorage.app",
+  messagingSenderId: "1029266918427",
+  appId: "1:1029266918427:web:e74c4076a2048910e47cbe"
+};
+
+    const MERCHANT_UPI_ID = "ppr.11213.20042023.00006301@cnrb";
+    const ORDER_STATUSES = [
+      "PLACED",
+      "ACCEPTED",
+      "PREPARING",
+      "READY_FOR_PICKUP",
+      "PICKED_UP",
+      "OUT_FOR_DELIVERY",
+      "DELIVERED",
+      "CANCELLED"
+    ];
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    const state = {
+      customers: {},
+      restaurants: {},
+      deliveryPartners: {},
+      menus: {},
+      orders: {},
+      notifications: {},
+      unsubs: [],
+      activeTab: "dashboard"
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    const els = {
+      authScreen: $("authScreen"),
+      appShell: $("appShell"),
+      loginForm: $("loginForm"),
+      loginError: $("loginError"),
+      loginBtn: $("loginBtn"),
+      adminEmail: $("adminEmail"),
+      adminPassword: $("adminPassword"),
+      adminEmailLabel: $("adminEmailLabel"),
+      logoutBtn: $("logoutBtn"),
+      sidebar: $("sidebar"),
+      sidebarBackdrop: $("sidebarBackdrop"),
+      sidebarClose: $("sidebarClose"),
+      menuToggle: $("menuToggle"),
+      pageTitle: $("pageTitle"),
+      pageSub: $("pageSub"),
+      modalBackdrop: $("modalBackdrop"),
+      modalTitle: $("modalTitle"),
+      modalBody: $("modalBody"),
+      modalFooter: $("modalFooter"),
+      modalClose: $("modalClose"),
+      toastContainer: $("toastContainer")
+    };
+
+    const TAB_META = {
+      dashboard: ["Dashboard", "Live overview of New Karnataka Hotel Family Restaurant"],
+      restaurants: ["Restaurants", "Approve, reject, or inspect partner restaurants & menus"],
+      delivery: ["Delivery Partners", "Manage delivery boy approvals and live availability"],
+      customers: ["Customers", "View registered customer profiles and UPI spend"],
+      orders: ["Manage Orders", "Track, verify payment screenshots, cancel, or reassign orders"],
+      notifications: ["Notifications", "Publish announcements to /admin/notifications"],
+      reports: ["Reports & UPI", "Top restaurants and online UPI payment totals"]
+    };
+
+    // Helpers
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function isValidPaymentScreenshot(val) {
+      const s = String(val || "").trim();
+      return /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(s) || /^https?:\/\/\S+/i.test(s);
+    }
+
+    function formatCurrency(val) {
+      const n = Number(val) || 0;
+      return "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+    }
+
+    function formatDate(ts) {
+      if (!ts) return "—";
+      const d = new Date(typeof ts === "number" ? ts : String(ts));
+      if (Number.isNaN(d.getTime())) return "—";
+      return d.toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function getStatusBadge(status) {
+      const s = String(status || "PLACED").toUpperCase();
+      const map = {
+        PLACED: "badge-info",
+        ACCEPTED: "badge-info",
+        PREPARING: "badge-warning",
+        READY_FOR_PICKUP: "badge-orange",
+        PICKED_UP: "badge-orange",
+        OUT_FOR_DELIVERY: "badge-warning",
+        DELIVERED: "badge-success",
+        CANCELLED: "badge-danger"
+      };
+      return `<span class="badge ${map[s] || "badge-gray"}">${escapeHtml(s.replaceAll("_", " "))}</span>`;
+    }
+
+    function normalizeItems(items) {
+      if (!items) return [];
+      if (Array.isArray(items)) return items.filter(Boolean);
+      return Object.values(items).filter(Boolean);
+    }
+
+    function getTimestampMs(val) {
+      if (!val) return 0;
+      if (typeof val === "number") return val;
+      const parsed = Date.parse(val);
+      return Number.isNaN(parsed) ? 0 : parsed;
+    }
+
+    function showToast(msg, type = "") {
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`;
+      toast.textContent = msg;
+      els.toastContainer.appendChild(toast);
+      setTimeout(() => toast.remove(), 3400);
+    }
+
+    function openModal(title, bodyHtml, footerHtml = "") {
+      els.modalTitle.textContent = title;
+      els.modalBody.innerHTML = bodyHtml;
+      els.modalFooter.innerHTML = footerHtml || `<button class="btn btn-outline" data-close-modal="true">Close</button>`;
+      els.modalBackdrop.classList.remove("hidden");
+    }
+
+    function closeModal() {
+      els.modalBackdrop.classList.add("hidden");
+    }
+
+    function confirmAction(title, message, confirmLabel, btnClass, onConfirm) {
+      openModal(
+        title,
+        `<p style="color:#374151;line-height:1.55;">${escapeHtml(message)}</p>`,
+        `
+          <button class="btn btn-outline" data-close-modal="true">Cancel</button>
+          <button class="btn ${btnClass}" id="confirmModalYes">${escapeHtml(confirmLabel)}</button>
+        `
+      );
+      $("confirmModalYes").addEventListener("click", async () => {
+        $("confirmModalYes").disabled = true;
+        try {
+          await onConfirm();
+          closeModal();
+        } catch (err) {
+          showToast(err.message || "Action failed", "error");
+          $("confirmModalYes").disabled = false;
+        }
+      });
+    }
+
+    function getFriendlyAuthError(err) {
+      const code = err?.code || "";
+      const map = {
+        "auth/invalid-credential": "Invalid email or password. Please check your credentials.",
+        "auth/invalid-email": "Please enter a valid email address.",
+        "auth/wrong-password": "Incorrect password. Please try again.",
+        "auth/user-not-found": "No admin account found with this email.",
+        "auth/user-disabled": "This account has been disabled in Firebase Auth.",
+        "auth/too-many-requests": "Too many failed attempts. Please wait and try again.",
+        "auth/network-request-failed": "Network error. Please check your internet connection."
+      };
+      return map[code] || err?.message || "Authentication failed.";
+    }
+
+    // Navigation
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll(".nav-item").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("hidden", panel.id !== `tab-${tab}`);
+      });
+      const meta = TAB_META[tab] || ["Admin Panel", ""];
+      els.pageTitle.textContent = meta[0];
+      els.pageSub.textContent = meta[1];
+      els.sidebar.classList.remove("open");
+      els.sidebarBackdrop.classList.remove("open");
+    }
+
+    // Realtime DB subscriptions
+    function detachListeners() {
+      state.unsubs.forEach((u) => {
+        try { u(); } catch {}
+      });
+      state.unsubs = [];
+    }
+
+    function attachListeners() {
+      detachListeners();
+      const paths = [
+        ["customers", "customers"],
+        ["restaurants", "restaurants"],
+        ["deliveryPartners", "deliveryPartners"],
+        ["menus", "menus"],
+        ["orders", "orders"],
+        ["admin/notifications", "notifications"]
+      ];
+
+      paths.forEach(([path, key]) => {
+        const unsub = onValue(
+          ref(db, path),
+          (snap) => {
+            state[key] = snap.val() || {};
+            renderAll();
+          },
+          (err) => {
+            console.error(`Error reading /${path}:`, err);
+            showToast(`Permission/read error on /${path}`, "error");
+          }
+        );
+        state.unsubs.push(unsub);
+      });
+    }
+
+    // Authentication Flow (STRICTLY Auth only, no DB check for admin)
+    els.loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      els.loginError.classList.add("hidden");
+      els.loginBtn.disabled = true;
+      els.loginBtn.textContent = "Signing in...";
+
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          els.adminEmail.value.trim(),
+          els.adminPassword.value
+        );
+        showToast("Welcome to Admin Dashboard!", "success");
+      } catch (err) {
+        els.loginError.textContent = getFriendlyAuthError(err);
+        els.loginError.classList.remove("hidden");
+      } finally {
+        els.loginBtn.disabled = false;
+        els.loginBtn.textContent = "Sign In to Dashboard";
+      }
+    });
+
+    els.logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+      showToast("Signed out successfully");
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        els.authScreen.classList.add("hidden");
+        els.appShell.classList.remove("hidden");
+        els.adminEmailLabel.textContent = user.email || "Admin";
+        attachListeners();
+      } else {
+        detachListeners();
+        els.appShell.classList.add("hidden");
+        els.authScreen.classList.remove("hidden");
+        els.adminPassword.value = "";
+      }
+    });
+
+    // Render all views
+    function renderAll() {
+      updateSidebarBadges();
+      renderDashboard();
+      renderRestaurants();
+      renderDeliveryPartners();
+      renderCustomers();
+      renderOrders();
+      renderNotifications();
+      renderReports();
+    }
+
+    function updateSidebarBadges() {
+      const pendingRest = Object.values(state.restaurants).filter((r) => r && r.approved !== true && r.rejected !== true).length;
+      const pendingDel = Object.values(state.deliveryPartners).filter((d) => d && d.approved !== true && d.rejected !== true).length;
+      const activeOrders = Object.values(state.orders).filter((o) => o && o.status !== "DELIVERED" && o.status !== "CANCELLED").length;
+
+      const setBadge = (id, count) => {
+        const el = $(id);
+        el.textContent = count;
+        el.classList.toggle("hidden", count === 0);
+      };
+      setBadge("badgePendingRest", pendingRest);
+      setBadge("badgePendingDel", pendingDel);
+      setBadge("badgeActiveOrders", activeOrders);
+    }
+
+    function renderDashboard() {
+      const ordersArr = Object.entries(state.orders).map(([id, o]) => ({ id, ...o }));
+      const restArr = Object.entries(state.restaurants).map(([uid, r]) => ({ uid, ...r }));
+      const delArr = Object.entries(state.deliveryPartners).map(([uid, d]) => ({ uid, ...d }));
+      const custCount = Object.keys(state.customers).length;
+
+      const validOrders = ordersArr.filter((o) => o.status !== "CANCELLED");
+      const activeOrders = ordersArr.filter((o) => o.status !== "DELIVERED" && o.status !== "CANCELLED");
+      const totalRevenue = validOrders.reduce((sum, o) => sum + (Number(o.totalAmount) || 0), 0);
+
+      const pendingRest = restArr.filter((r) => r.approved !== true && r.rejected !== true);
+      const pendingDel = delArr.filter((d) => d.approved !== true && d.rejected !== true);
+      const onlineDel = delArr.filter((d) => d.approved === true && d.online === true);
+
+      $("statRevenue").textContent = formatCurrency(totalRevenue);
+      $("statOrders").textContent = ordersArr.length;
+      $("statOrdersNote").textContent = `${activeOrders.length} active`;
+      $("statRestaurants").textContent = restArr.length;
+      $("statRestaurantsNote").textContent = `${pendingRest.length} pending approval`;
+      $("statDelivery").textContent = delArr.length;
+      $("statDeliveryNote").textContent = `${onlineDel.length} online • ${pendingDel.length} pending`;
+      $("statCustomers").textContent = custCount;
+
+      const totalPending = pendingRest.length + pendingDel.length;
+      $("dashPendingTotal").textContent = `${totalPending} pending`;
+
+      if (totalPending === 0) {
+        $("dashPendingList").innerHTML = `<div class="empty-state" style="padding:20px;"><div class="emoji">🎉</div><div>All restaurants and delivery partners are reviewed!</div></div>`;
+      } else {
+        const items = [
+          ...pendingRest.slice(0, 4).map((r) => `
+            <div class="notif-item" style="align-items:center;">
+              <div>
+                <div class="cell-main">🍽️ ${escapeHtml(r.name || "Unnamed Restaurant")}</div>
+                <div class="cell-sub">${escapeHtml(r.cuisine || "Cuisine N/A")} • ${escapeHtml(r.email || "")}</div>
+              </div>
+              <div class="actions-row">
+                <button class="btn btn-success btn-sm" data-action="approve-rest" data-uid="${escapeHtml(r.uid)}">Approve</button>
+                <button class="btn btn-danger btn-sm" data-action="reject-rest" data-uid="${escapeHtml(r.uid)}">Reject</button>
+              </div>
+            </div>
+          `),
+          ...pendingDel.slice(0, 4).map((d) => `
+            <div class="notif-item" style="align-items:center;">
+              <div>
+                <div class="cell-main">🛵 ${escapeHtml(d.name || "Unnamed Partner")}</div>
+                <div class="cell-sub">${escapeHtml(d.phone || "No phone")} • ${escapeHtml(d.vehicle || "Vehicle N/A")}</div>
+              </div>
+              <div class="actions-row">
+                <button class="btn btn-success btn-sm" data-action="approve-del" data-uid="${escapeHtml(d.uid)}">Approve</button>
+                <button class="btn btn-danger btn-sm" data-action="reject-del" data-uid="${escapeHtml(d.uid)}">Reject</button>
+              </div>
+            </div>
+          `)
+        ];
+        $("dashPendingList").innerHTML = items.join("");
+      }
+
+      const counts = {};
+      ORDER_STATUSES.forEach((s) => (counts[s] = 0));
+      ordersArr.forEach((o) => {
+        const s = String(o.status || "PLACED").toUpperCase();
+        counts[s] = (counts[s] || 0) + 1;
+      });
+      const total = ordersArr.length || 1;
+      $("dashStatusBars").innerHTML = ORDER_STATUSES.map((s) => {
+        const pct = Math.round(((counts[s] || 0) / total) * 100);
+        return `
+          <div class="bar-item">
+            <div class="bar-label">
+              <span>${escapeHtml(s.replaceAll("_", " "))}</span>
+              <span>${counts[s] || 0} (${ordersArr.length ? pct : 0}%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      const recent = [...ordersArr]
+        .sort((a, b) => getTimestampMs(b.createdAt) - getTimestampMs(a.createdAt))
+        .slice(0, 6);
+
+      if (recent.length === 0) {
+        $("dashRecentOrders").innerHTML = `<tr><td colspan="6"><div class="empty-state" style="padding:20px;">No orders placed yet.</div></td></tr>`;
+      } else {
+        $("dashRecentOrders").innerHTML = recent.map((o) => {
+          const cust = state.customers[o.customerUid];
+          const rest = state.restaurants[o.restaurantId];
+          const hasShot = isValidPaymentScreenshot(o.paymentScreenshot);
+          return `
+            <tr>
+              <td class="cell-main">#${escapeHtml(o.id.slice(-8))}</td>
+              <td>${escapeHtml(cust?.name || o.customerName || "Customer")}</td>
+              <td>${escapeHtml(rest?.name || "Restaurant")}</td>
+              <td>
+                <div class="cell-main">${formatCurrency(o.totalAmount)}</div>
+                ${hasShot ? `<button class="btn btn-outline btn-sm" style="margin-top:4px;padding:3px 8px;font-size:0.74rem;" data-action="view-screenshot" data-id="${escapeHtml(o.id)}">🧾 Screenshot</button>` : `<div class="cell-sub">UPI Online</div>`}
+              </td>
+              <td>${getStatusBadge(o.status)}</td>
+              <td class="cell-sub">${formatDate(o.createdAt)}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+    }
+
+    function renderRestaurants() {
+      const q = $("restSearch").value.trim().toLowerCase();
+      const filter = $("restFilter").value;
+
+      const list = Object.entries(state.restaurants)
+        .map(([uid, r]) => ({ uid, ...r }))
+        .filter((r) => {
+          if (filter === "APPROVED" && r.approved !== true) return false;
+          if (filter === "PENDING" && r.approved === true) return false;
+          if (!q) return true;
+          return [r.name, r.cuisine, r.email, r.address].some((v) =>
+            String(v || "").toLowerCase().includes(q)
+          );
+        });
+
+      const tbody = $("restaurantsTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="emoji">🍽️</div>No matching restaurants found.</div></td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((r) => {
+        const menuCount = state.menus[r.uid] ? Object.keys(state.menus[r.uid]).length : 0;
+        const statusBadge = r.approved === true
+          ? `<span class="badge badge-success">Approved</span>`
+          : r.rejected === true
+            ? `<span class="badge badge-danger">Rejected</span>`
+            : `<span class="badge badge-warning">Pending</span>`;
+
+        return `
+          <tr>
+            <td>
+              <div class="cell-main">${escapeHtml(r.name || "Unnamed")}</div>
+              <div class="cell-sub">${escapeHtml(r.email || "")} ${r.contact ? "• " + escapeHtml(r.contact) : ""}</div>
+            </td>
+            <td>${escapeHtml(r.cuisine || "—")}</td>
+            <td style="max-width:220px;">
+              <div>${escapeHtml(r.address || "—")}</div>
+              ${r.hours ? `<div class="cell-sub">Hours: ${escapeHtml(r.hours)}</div>` : ""}
+            </td>
+            <td>
+              <button class="btn btn-outline btn-sm" data-action="view-menu" data-uid="${escapeHtml(r.uid)}">
+                ${menuCount} items
+              </button>
+            </td>
+            <td>${statusBadge}</td>
+            <td>
+              <div class="actions-row">
+                ${r.approved !== true
+                  ? `<button class="btn btn-success btn-sm" data-action="approve-rest" data-uid="${escapeHtml(r.uid)}">Approve</button>`
+                  : `<button class="btn btn-warning btn-sm" data-action="reject-rest" data-uid="${escapeHtml(r.uid)}">Revoke</button>`
+                }
+                ${r.approved !== true && r.rejected !== true
+                  ? `<button class="btn btn-danger btn-sm" data-action="reject-rest" data-uid="${escapeHtml(r.uid)}">Reject</button>`
+                  : ""
+                }
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderDeliveryPartners() {
+      const q = $("delSearch").value.trim().toLowerCase();
+      const filter = $("delFilter").value;
+
+      const list = Object.entries(state.deliveryPartners)
+        .map(([uid, d]) => ({ uid, ...d }))
+        .filter((d) => {
+          if (filter === "APPROVED" && d.approved !== true) return false;
+          if (filter === "PENDING" && d.approved === true) return false;
+          if (filter === "ONLINE" && d.online !== true) return false;
+          if (!q) return true;
+          return [d.name, d.email, d.phone, d.vehicle].some((v) =>
+            String(v || "").toLowerCase().includes(q)
+          );
+        });
+
+      const tbody = $("deliveryTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="emoji">🛵</div>No matching delivery partners found.</div></td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((d) => {
+        const approvalBadge = d.approved === true
+          ? `<span class="badge badge-success">Approved</span>`
+          : d.rejected === true
+            ? `<span class="badge badge-danger">Rejected</span>`
+            : `<span class="badge badge-warning">Pending</span>`;
+
+        const availBadge = d.online === true
+          ? `<span class="badge badge-success">● Online</span>`
+          : `<span class="badge badge-gray">● Offline</span>`;
+
+        return `
+          <tr>
+            <td>
+              <div class="cell-main">${escapeHtml(d.name || "Unnamed")}</div>
+              <div class="cell-sub">${escapeHtml(d.email || "")}</div>
+            </td>
+            <td>${escapeHtml(d.phone || "—")}</td>
+            <td>${escapeHtml(d.vehicle || "—")}</td>
+            <td>${availBadge}</td>
+            <td>${approvalBadge}</td>
+            <td>
+              <div class="actions-row">
+                ${d.approved !== true
+                  ? `<button class="btn btn-success btn-sm" data-action="approve-del" data-uid="${escapeHtml(d.uid)}">Approve</button>`
+                  : `<button class="btn btn-warning btn-sm" data-action="reject-del" data-uid="${escapeHtml(d.uid)}">Revoke</button>`
+                }
+                ${d.approved !== true && d.rejected !== true
+                  ? `<button class="btn btn-danger btn-sm" data-action="reject-del" data-uid="${escapeHtml(d.uid)}">Reject</button>`
+                  : ""
+                }
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderCustomers() {
+      const q = $("custSearch").value.trim().toLowerCase();
+
+      const statsByCust = {};
+      Object.values(state.orders).forEach((o) => {
+        if (!o || !o.customerUid) return;
+        if (!statsByCust[o.customerUid]) statsByCust[o.customerUid] = { count: 0, spent: 0 };
+        statsByCust[o.customerUid].count += 1;
+        if (o.status !== "CANCELLED") {
+          statsByCust[o.customerUid].spent += Number(o.totalAmount) || 0;
+        }
+      });
+
+      const list = Object.entries(state.customers)
+        .map(([uid, c]) => ({ uid, ...c }))
+        .filter((c) => {
+          if (!q) return true;
+          return [c.name, c.email, c.phone, c.address].some((v) =>
+            String(v || "").toLowerCase().includes(q)
+          );
+        });
+
+      const tbody = $("customersTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><div class="emoji">👥</div>No customers found.</div></td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((c) => {
+        const st = statsByCust[c.uid] || { count: 0, spent: 0 };
+        return `
+          <tr>
+            <td>
+              <div class="cell-main">${escapeHtml(c.name || "Customer")}</div>
+              <div class="cell-sub">${escapeHtml(c.email || "")}</div>
+            </td>
+            <td>${escapeHtml(c.phone || "—")}</td>
+            <td style="max-width:260px;">${escapeHtml(c.address || "—")}</td>
+            <td><span class="badge badge-info">${st.count} orders</span></td>
+            <td class="cell-main">${formatCurrency(st.spent)}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderOrders() {
+      const q = $("orderSearch").value.trim().toLowerCase();
+      const statusFilter = $("orderStatusFilter").value;
+
+      const list = Object.entries(state.orders)
+        .map(([id, o]) => ({ id, ...o }))
+        .filter((o) => {
+          if (statusFilter !== "ALL" && String(o.status || "").toUpperCase() !== statusFilter) return false;
+          if (!q) return true;
+          const cust = state.customers[o.customerUid];
+          const rest = state.restaurants[o.restaurantId];
+          return [o.id, o.phone, o.address, cust?.name, cust?.email, rest?.name].some((v) =>
+            String(v || "").toLowerCase().includes(q)
+          );
+        })
+        .sort((a, b) => getTimestampMs(b.createdAt) - getTimestampMs(a.createdAt));
+
+      const tbody = $("ordersTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="emoji">📦</div>No orders match your filter.</div></td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((o) => {
+        const cust = state.customers[o.customerUid];
+        const rest = state.restaurants[o.restaurantId];
+        const del = o.deliveryUid ? state.deliveryPartners[o.deliveryUid] : null;
+        const canCancel = o.status !== "CANCELLED" && o.status !== "DELIVERED";
+        const hasShot = isValidPaymentScreenshot(o.paymentScreenshot);
+        const verifiedBadge = o.paymentVerified === true
+          ? `<span class="badge badge-success" style="font-size:0.68rem;padding:2px 7px;">✓ Verified</span>`
+          : (hasShot ? `<span class="badge badge-warning" style="font-size:0.68rem;padding:2px 7px;">Unverified</span>` : "");
+
+        return `
+          <tr>
+            <td>
+              <div class="cell-main">#${escapeHtml(o.id.slice(-8))}</div>
+              <div class="cell-sub">${formatDate(o.createdAt)}</div>
+            </td>
+            <td>
+              <div class="cell-main">${escapeHtml(cust?.name || o.customerName || "Customer")}</div>
+              <div class="cell-sub">${escapeHtml(o.phone || cust?.phone || "")}</div>
+            </td>
+            <td>${escapeHtml(rest?.name || "Restaurant")}</td>
+            <td>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="cell-main">${formatCurrency(o.totalAmount)}</span>
+                ${verifiedBadge}
+              </div>
+              ${hasShot
+                ? `<button class="btn btn-outline btn-sm" style="margin-top:5px;padding:3px 9px;font-size:0.74rem;" data-action="view-screenshot" data-id="${escapeHtml(o.id)}">🧾 View Screenshot</button>`
+                : `<div class="cell-sub">${escapeHtml(o.paymentRef || "UPI Online")}</div>`
+              }
+            </td>
+            <td>
+              ${del
+                ? `<div class="cell-main">${escapeHtml(del.name || "Partner")}</div><div class="cell-sub">${escapeHtml(del.phone || "")}</div>`
+                : `<span class="badge badge-gray">Unassigned</span>`
+              }
+            </td>
+            <td>${getStatusBadge(o.status)}</td>
+            <td>
+              <div class="actions-row">
+                <button class="btn btn-outline btn-sm" data-action="view-order" data-id="${escapeHtml(o.id)}">Manage</button>
+                ${canCancel
+                  ? `<button class="btn btn-danger btn-sm" data-action="cancel-order" data-id="${escapeHtml(o.id)}">Cancel</button>`
+                  : ""
+                }
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderNotifications() {
+      const list = Object.entries(state.notifications)
+        .map(([id, n]) => ({ id, ...n }))
+        .sort((a, b) => getTimestampMs(b.createdAt) - getTimestampMs(a.createdAt));
+
+      $("notifCount").textContent = `${list.length} total`;
+      const container = $("notifList");
+
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state"><div class="emoji">🔔</div>No notifications published yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((n) => `
+        <div class="notif-item">
+          <div style="min-width:0;flex:1;">
+            <div class="notif-msg">${escapeHtml(n.message || "")}</div>
+            <div class="notif-time">${formatDate(n.createdAt)}</div>
+          </div>
+          <button class="btn btn-outline btn-sm" style="color:#dc2626;" data-action="delete-notif" data-id="${escapeHtml(n.id)}">Delete</button>
+        </div>
+      `).join("");
+    }
+
+    function renderReports() {
+      const ordersArr = Object.entries(state.orders).map(([id, o]) => ({ id, ...o }));
+
+      let deliveredTotal = 0, deliveredCount = 0;
+      let activeTotal = 0, activeCount = 0;
+      let cancelledTotal = 0, cancelledCount = 0;
+      const byRest = {};
+
+      ordersArr.forEach((o) => {
+        const amt = Number(o.totalAmount) || 0;
+        if (o.status === "DELIVERED") {
+          deliveredTotal += amt;
+          deliveredCount++;
+        } else if (o.status === "CANCELLED") {
+          cancelledTotal += amt;
+          cancelledCount++;
+        } else {
+          activeTotal += amt;
+          activeCount++;
+        }
+
+        if (o.status !== "CANCELLED" && o.restaurantId) {
+          if (!byRest[o.restaurantId]) {
+            byRest[o.restaurantId] = { validOrders: 0, delivered: 0, revenue: 0 };
+          }
+          byRest[o.restaurantId].validOrders += 1;
+          byRest[o.restaurantId].revenue += amt;
+          if (o.status === "DELIVERED") byRest[o.restaurantId].delivered += 1;
+        }
+      });
+
+      const validCount = deliveredCount + activeCount;
+      const avgOrder = validCount ? (deliveredTotal + activeTotal) / validCount : 0;
+
+      $("repDeliveredTotal").textContent = formatCurrency(deliveredTotal);
+      $("repDeliveredCount").textContent = `${deliveredCount} delivered orders`;
+      $("repActiveTotal").textContent = formatCurrency(activeTotal);
+      $("repActiveCount").textContent = `${activeCount} active orders`;
+      $("repCancelledTotal").textContent = formatCurrency(cancelledTotal);
+      $("repCancelledCount").textContent = `${cancelledCount} cancelled orders`;
+      $("repAvgOrder").textContent = formatCurrency(avgOrder);
+
+      const ranking = Object.entries(byRest)
+        .map(([restId, stats]) => ({
+          restId,
+          ...stats,
+          rest: state.restaurants[restId] || {}
+        }))
+        .sort((a, b) => b.revenue - a.revenue);
+
+      const tbody = $("topRestaurantsBody");
+      if (!ranking.length) {
+        tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state">No revenue data available yet.</div></td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = ranking.map((row, idx) => `
+        <tr>
+          <td><span class="badge ${idx === 0 ? "badge-orange" : "badge-gray"}">#${idx + 1}</span></td>
+          <td>
+            <div class="cell-main">${escapeHtml(row.rest.name || row.restId)}</div>
+            <div class="cell-sub">${escapeHtml(row.rest.email || "")}</div>
+          </td>
+          <td>${escapeHtml(row.rest.cuisine || "—")}</td>
+          <td>${row.validOrders}</td>
+          <td>${row.delivered}</td>
+          <td class="cell-main" style="color:var(--success);">${formatCurrency(row.revenue)}</td>
+        </tr>
+      `).join("");
+    }
+
+    // Modal views
+    function openMenuModal(uid) {
+      const rest = state.restaurants[uid] || {};
+      const items = Object.entries(state.menus[uid] || {}).map(([id, item]) => ({ id, ...item }));
+
+      const html = items.length
+        ? `<div class="menu-grid">${items.map((item) => `
+            <div class="menu-card">
+              <img src="${escapeHtml(item.imageUrl || "https://via.placeholder.com/300x180?text=Food+Item")}" alt="${escapeHtml(item.name || "Item")}" onerror="this.src='https://via.placeholder.com/300x180?text=No+Image'" />
+              <div class="menu-card-body">
+                <div class="menu-card-title">${escapeHtml(item.name || "Item")}</div>
+                <div class="cell-sub">${escapeHtml(item.description || "")}</div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+                  <div class="menu-card-price">${formatCurrency(item.price)}</div>
+                  <span class="badge ${item.available === false ? "badge-danger" : "badge-success"}">${item.available === false ? "Out" : "Avail"}</span>
+                </div>
+              </div>
+            </div>
+          `).join("")}</div>`
+        : `<div class="empty-state"><div class="emoji">🍛</div>This restaurant has not added menu items yet.</div>`;
+
+      openModal(`Menu — ${rest.name || "Restaurant"}`, html);
+    }
+
+    function openScreenshotModal(orderId) {
+      const o = state.orders[orderId];
+      if (!o || !isValidPaymentScreenshot(o.paymentScreenshot)) {
+        showToast("Payment screenshot not found for this order.", "error");
+        return;
+      }
+
+      const cust = state.customers[o.customerUid] || {};
+      const isVerified = o.paymentVerified === true;
+
+      const bodyHtml = `
+        <div class="shot-full-wrap">
+          <img src="${escapeHtml(o.paymentScreenshot)}" alt="Payment screenshot for order ${escapeHtml(orderId)}" />
+        </div>
+        <div class="detail-grid" style="margin-top:14px;margin-bottom:0;">
+          <div class="detail-box">
+            <div class="k">Customer</div>
+            <div class="v">${escapeHtml(cust.name || o.customerName || "Customer")}<div class="cell-sub">${escapeHtml(o.phone || cust.phone || "")}</div></div>
+          </div>
+          <div class="detail-box">
+            <div class="k">Amount & Verification</div>
+            <div class="v" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span>${formatCurrency(o.totalAmount)}</span>
+              <span class="badge ${isVerified ? "badge-success" : "badge-warning"}">${isVerified ? "✓ Verified" : "Unverified"}</span>
+            </div>
+            <div class="cell-sub">${escapeHtml(o.upiId || MERCHANT_UPI_ID)}</div>
+          </div>
+        </div>
+      `;
+
+      const footerHtml = `
+        <a href="${escapeHtml(o.paymentScreenshot)}" download="payment-${escapeHtml(orderId.slice(-8))}.jpg" class="btn btn-outline btn-sm">⬇ Download</a>
+        <button class="btn btn-outline btn-sm" id="shotBackManageBtn">Manage Order</button>
+        <button class="btn ${isVerified ? "btn-warning" : "btn-success"} btn-sm" id="shotToggleVerifyBtn">
+          ${isVerified ? "Mark Unverified" : "✓ Verify Payment"}
+        </button>
+      `;
+
+      openModal(`Payment Screenshot — #${orderId.slice(-8)}`, bodyHtml, footerHtml);
+
+      $("shotBackManageBtn").addEventListener("click", () => openOrderModal(orderId));
+      $("shotToggleVerifyBtn").addEventListener("click", async () => {
+        const btn = $("shotToggleVerifyBtn");
+        btn.disabled = true;
+        try {
+          await update(ref(db, `orders/${orderId}`), {
+            paymentVerified: !isVerified,
+            updatedAt: Date.now()
+          });
+          showToast(!isVerified ? "Payment marked as verified!" : "Verification removed", "success");
+          openScreenshotModal(orderId);
+        } catch (err) {
+          showToast(err.message || "Failed to update verification", "error");
+          btn.disabled = false;
+        }
+      });
+    }
+
+    function openOrderModal(orderId) {
+      const o = state.orders[orderId];
+      if (!o) return;
+
+      const cust = state.customers[o.customerUid] || {};
+      const rest = state.restaurants[o.restaurantId] || {};
+      const items = normalizeItems(o.items);
+      const hasShot = isValidPaymentScreenshot(o.paymentScreenshot);
+      const isVerified = o.paymentVerified === true;
+
+      const approvedPartners = Object.entries(state.deliveryPartners)
+        .filter(([, d]) => d && d.approved === true)
+        .map(([uid, d]) => ({ uid, ...d }));
+
+      const partnerOptions = [
+        `<option value="">— Unassigned —</option>`,
+        ...approvedPartners.map((d) => `
+          <option value="${escapeHtml(d.uid)}" ${o.deliveryUid === d.uid ? "selected" : ""}>
+            ${escapeHtml(d.name || "Partner")} (${d.online ? "Online" : "Offline"}) — ${escapeHtml(d.phone || "")}
+          </option>
+        `)
+      ].join("");
+
+      const statusOptions = ORDER_STATUSES.map((s) => `
+        <option value="${s}" ${String(o.status || "PLACED").toUpperCase() === s ? "selected" : ""}>
+          ${s.replaceAll("_", " ")}
+        </option>
+      `).join("");
+
+      const safeLink = o.locationLink && /^https?:\/\//i.test(o.locationLink.trim())
+        ? `<a href="${escapeHtml(o.locationLink.trim())}" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:600;">Open Location Link ↗</a>`
+        : (o.locationLink ? escapeHtml(o.locationLink) : "Not shared yet");
+
+      const screenshotBlockHtml = hasShot
+        ? `
+          <div style="margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+              <span style="font-size:0.82rem;font-weight:700;color:#374151;">Payment Screenshot</span>
+              <span class="badge ${isVerified ? "badge-success" : "badge-warning"}">${isVerified ? "✓ Verified" : "Pending Verification"}</span>
+            </div>
+            <div class="shot-thumb-box" id="modalShotPreview">
+              <img src="${escapeHtml(o.paymentScreenshot)}" alt="Payment Screenshot" />
+              <div class="shot-thumb-overlay">🔍 Click to zoom & verify / download</div>
+            </div>
+          </div>
+        `
+        : "";
+
+      const bodyHtml = `
+        <div class="detail-grid">
+          <div class="detail-box">
+            <div class="k">Order ID</div>
+            <div class="v">${escapeHtml(orderId)}</div>
+          </div>
+          <div class="detail-box">
+            <div class="k">Current Status</div>
+            <div class="v">${getStatusBadge(o.status)}</div>
+          </div>
+          <div class="detail-box">
+            <div class="k">Customer</div>
+            <div class="v">${escapeHtml(cust.name || o.customerName || "Customer")}<div class="cell-sub">${escapeHtml(o.phone || cust.phone || "")}</div></div>
+          </div>
+          <div class="detail-box">
+            <div class="k">Restaurant</div>
+            <div class="v">${escapeHtml(rest.name || "Restaurant")}</div>
+          </div>
+          <div class="detail-box" style="grid-column:1 / -1;">
+            <div class="k">Delivery Address</div>
+            <div class="v">${escapeHtml(o.address || cust.address || "—")}</div>
+          </div>
+          <div class="detail-box">
+            <div class="k">Payment (UPI Online)</div>
+            <div class="v">${formatCurrency(o.totalAmount)}<div class="cell-sub">${escapeHtml(o.upiId || MERCHANT_UPI_ID)}</div></div>
+          </div>
+          <div class="detail-box">
+            <div class="k">Live Location Link</div>
+            <div class="v">${safeLink}</div>
+          </div>
+        </div>
+
+        ${screenshotBlockHtml}
+
+        <div style="margin-bottom:16px;">
+          <div style="font-size:0.82rem;font-weight:700;color:#374151;margin-bottom:6px;">Ordered Items (${items.length})</div>
+          <div style="border:1px solid var(--border);border-radius:10px;padding:6px 12px;">
+            ${items.length
+              ? items.map((it) => `
+                <div class="order-item-row">
+                  <span>${escapeHtml(it.name || "Item")} × ${Number(it.qty || it.quantity || 1)}</span>
+                  <strong>${formatCurrency((Number(it.price) || 0) * Number(it.qty || it.quantity || 1))}</strong>
+                </div>
+              `).join("")
+              : `<div class="cell-sub" style="padding:8px 0;">No line items recorded.</div>`
+            }
+          </div>
+        </div>
+
+        <div class="detail-grid">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="modalAssignDel">Reassign Delivery Partner</label>
+            <select id="modalAssignDel" class="form-control">${partnerOptions}</select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="modalOrderStatus">Update Order Status</label>
+            <select id="modalOrderStatus" class="form-control">${statusOptions}</select>
+          </div>
+        </div>
+      `;
+
+      const footerHtml = `
+        ${hasShot
+          ? `<button class="btn ${isVerified ? "btn-warning" : "btn-success"} btn-sm" id="modalVerifyPayBtn">${isVerified ? "Unverify Payment" : "✓ Verify Payment"}</button>`
+          : ""
+        }
+        <button class="btn btn-outline" data-close-modal="true">Close</button>
+        <button class="btn btn-primary" id="saveOrderChangesBtn">Save Changes</button>
+      `;
+
+      openModal(`Manage Order #${orderId.slice(-8)}`, bodyHtml, footerHtml);
+
+      $("modalShotPreview")?.addEventListener("click", () => openScreenshotModal(orderId));
+
+      $("modalVerifyPayBtn")?.addEventListener("click", async () => {
+        const btn = $("modalVerifyPayBtn");
+        btn.disabled = true;
+        try {
+          await update(ref(db, `orders/${orderId}`), {
+            paymentVerified: !isVerified,
+            updatedAt: Date.now()
+          });
+          showToast(!isVerified ? "Payment marked as verified!" : "Verification removed", "success");
+          openOrderModal(orderId);
+        } catch (err) {
+          showToast(err.message || "Failed to update payment status", "error");
+          btn.disabled = false;
+        }
+      });
+
+      $("saveOrderChangesBtn").addEventListener("click", async () => {
+        const newDel = $("modalAssignDel").value;
+        const newStatus = $("modalOrderStatus").value;
+        const btn = $("saveOrderChangesBtn");
+        btn.disabled = true;
+        try {
+          await update(ref(db, `orders/${orderId}`), {
+            deliveryUid: newDel || null,
+            status: newStatus,
+            updatedAt: Date.now()
+          });
+          showToast("Order updated successfully", "success");
+          closeModal();
+        } catch (err) {
+          showToast(err.message || "Failed to update order", "error");
+          btn.disabled = false;
+        }
+      });
+    }
+
+    // Export CSV
+    function exportOrdersCsv() {
+      const rows = [
+        ["Order ID", "Date", "Customer", "Phone", "Restaurant", "Delivery Partner", "Amount (INR)", "Payment Proof", "Verified", "Status", "UPI ID"]
+      ];
+      Object.entries(state.orders).forEach(([id, o]) => {
+        if (!o) return;
+        const cust = state.customers[o.customerUid] || {};
+        const rest = state.restaurants[o.restaurantId] || {};
+        const del = o.deliveryUid ? state.deliveryPartners[o.deliveryUid] || {} : {};
+        rows.push([
+          id,
+          formatDate(o.createdAt),
+          cust.name || o.customerName || "",
+          o.phone || cust.phone || "",
+          rest.name || "",
+          del.name || "Unassigned",
+          Number(o.totalAmount) || 0,
+          isValidPaymentScreenshot(o.paymentScreenshot) ? "Screenshot Uploaded" : (o.paymentRef || "N/A"),
+          o.paymentVerified === true ? "YES" : "NO",
+          o.status || "",
+          MERCHANT_UPI_ID
+        ]);
+      });
+
+      const csv = rows.map((r) => r.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `nkh-orders-report-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Orders CSV exported", "success");
+    }
+
+    // Publish Notification
+    $("notifForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = $("notifMessage").value.trim();
+      if (!msg) return;
+      const btn = $("sendNotifBtn");
+      btn.disabled = true;
+      try {
+        const newRef = push(ref(db, "admin/notifications"));
+        await set(newRef, {
+          message: msg,
+          createdAt: Date.now()
+        });
+        $("notifMessage").value = "";
+        showToast("Notification published!", "success");
+      } catch (err) {
+        showToast(err.message || "Failed to publish notification", "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Global event delegation
+    document.addEventListener("click", async (e) => {
+      const target = e.target.closest("[data-action], [data-tab], [data-goto], [data-close-modal]");
+      if (!target) return;
+
+      if (target.dataset.closeModal) {
+        closeModal();
+        return;
+      }
+      if (target.dataset.tab) {
+        switchTab(target.dataset.tab);
+        return;
+      }
+      if (target.dataset.goto) {
+        switchTab(target.dataset.goto);
+        return;
+      }
+
+      const action = target.dataset.action;
+      const uid = target.dataset.uid;
+      const id = target.dataset.id;
+
+      try {
+        if (action === "approve-rest") {
+          await update(ref(db, `restaurants/${uid}`), { approved: true, rejected: false });
+          showToast("Restaurant approved!", "success");
+        } else if (action === "reject-rest") {
+          confirmAction(
+            "Reject / Revoke Restaurant",
+            "Are you sure you want to mark this restaurant as not approved? It will be hidden from customers.",
+            "Confirm",
+            "btn-danger",
+            async () => {
+              await update(ref(db, `restaurants/${uid}`), { approved: false, rejected: true });
+              showToast("Restaurant status updated", "success");
+            }
+          );
+        } else if (action === "approve-del") {
+          await update(ref(db, `deliveryPartners/${uid}`), { approved: true, rejected: false });
+          showToast("Delivery partner approved!", "success");
+        } else if (action === "reject-del") {
+          confirmAction(
+            "Reject / Revoke Delivery Partner",
+            "Are you sure you want to revoke approval for this delivery partner?",
+            "Confirm",
+            "btn-danger",
+            async () => {
+              await update(ref(db, `deliveryPartners/${uid}`), { approved: false, rejected: true, online: false });
+              showToast("Delivery partner status updated", "success");
+            }
+          );
+        } else if (action === "view-menu") {
+          openMenuModal(uid);
+        } else if (action === "view-order") {
+          openOrderModal(id);
+        } else if (action === "view-screenshot") {
+          openScreenshotModal(id);
+        } else if (action === "cancel-order") {
+          confirmAction(
+            "Cancel Order",
+            `Cancel order #${id.slice(-8)}? This updates status to CANCELLED in real time.`,
+            "Cancel Order",
+            "btn-danger",
+            async () => {
+              await update(ref(db, `orders/${id}`), { status: "CANCELLED", updatedAt: Date.now() });
+              showToast("Order cancelled", "success");
+            }
+          );
+        } else if (action === "delete-notif") {
+          await remove(ref(db, `admin/notifications/${id}`));
+          showToast("Notification deleted", "success");
+        }
+      } catch (err) {
+        showToast(err.message || "Operation failed", "error");
+      }
+    });
+
+    // Filters & search inputs
+    ["restSearch", "restFilter"].forEach((id) => $(id).addEventListener("input", renderRestaurants));
+    ["delSearch", "delFilter"].forEach((id) => $(id).addEventListener("input", renderDeliveryPartners));
+    $("custSearch").addEventListener("input", renderCustomers);
+    ["orderSearch", "orderStatusFilter"].forEach((id) => $(id).addEventListener("input", renderOrders));
+
+    // Sidebar mobile drawer
+    els.menuToggle.addEventListener("click", () => {
+      els.sidebar.classList.add("open");
+      els.sidebarBackdrop.classList.add("open");
+    });
+    const closeDrawer = () => {
+      els.sidebar.classList.remove("open");
+      els.sidebarBackdrop.classList.remove("open");
+    };
+    els.sidebarClose.addEventListener("click", closeDrawer);
+    els.sidebarBackdrop.addEventListener("click", closeDrawer);
+
+    // Modal close handlers
+    els.modalClose.addEventListener("click", closeModal);
+    els.modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === els.modalBackdrop) closeModal();
+    });
+
+    // Copy UPI ID & Export CSV
+    const copyUpi = async () => {
+      try {
+        await navigator.clipboard.writeText(MERCHANT_UPI_ID);
+        showToast("UPI ID copied to clipboard!", "success");
+      } catch {
+        showToast(MERCHANT_UPI_ID);
+      }
+    };
+    $("copyUpiTop").addEventListener("click", copyUpi);
+    $("copyUpiBtn").addEventListener("click", copyUpi);
+    $("exportCsvBtn").addEventListener("click", exportOrdersCsv);
+  </script>
+</body>
+</html>

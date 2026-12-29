@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Delivery Partner Panel — New Karnataka Hotel Family Restaurant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #c2410c;
+      --primary-hover: #9a3412;
+      --primary-soft: #fff7ed;
+      --primary-border: #fed7aa;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #059669;
+      --success-hover: #047857;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --info: #2563eb;
+      --info-hover: #1d4ed8;
+      --info-soft: #eff6ff;
+      --radius: 18px;
+      --shadow: 0 2px 6px rgba(15, 23, 42, 0.05), 0 10px 24px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ---------- AUTH SCREEN ---------- */
+    .auth-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background:
+        radial-gradient(circle at top left, rgba(234, 88, 12, 0.2), transparent 45%),
+        radial-gradient(circle at bottom right, rgba(5, 150, 105, 0.18), transparent 42%),
+        #0f172a;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 30px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #ea580c, #9a3412);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      box-shadow: 0 8px 18px rgba(194, 65, 12, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .brand-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .auth-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .auth-switch button {
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .auth-switch button.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.14);
+    }
+
+    .alert {
+      padding: 12px 14px;
+      border-radius: 13px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .alert-error { background: var(--danger-soft); color: #991b1b; border: 1px solid #fecaca; }
+    .alert-warning { background: var(--warning-soft); color: #92400e; border: 1px solid #fde68a; }
+    .alert-info { background: var(--info-soft); color: #1e40af; border: 1px solid #bfdbfe; }
+
+    /* ---------- BUTTONS (BIG TOUCH TARGETS) ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 13px;
+      padding: 12px 16px;
+      min-height: 46px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.18s, opacity 0.18s;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    .btn-lg {
+      min-height: 52px;
+      font-size: 1rem;
+      border-radius: 14px;
+      width: 100%;
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 8px 13px;
+      font-size: 0.84rem;
+      border-radius: 10px;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: var(--success-hover); }
+    .btn-info { background: var(--info); color: #fff; }
+    .btn-info:hover { background: var(--info-hover); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-block { width: 100%; }
+
+    /* ---------- MOBILE-FIRST SHELL ---------- */
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .header-left .brand-logo {
+      width: 40px;
+      height: 40px;
+      font-size: 0.95rem;
+      border-radius: 12px;
+    }
+
+    .header-name {
+      font-weight: 800;
+      font-size: 0.96rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* ---------- ONLINE TOGGLE PILL ---------- */
+    .duty-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .duty-toggle .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+
+    .duty-toggle.online {
+      background: var(--success-soft);
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    .duty-toggle.online .dot {
+      background: var(--success);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
+    }
+
+    .content {
+      padding: 16px;
+      flex: 1;
+    }
+
+    /* ---------- BADGES ---------- */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-success { background: var(--success-soft); color: #065f46; }
+    .badge-warning { background: var(--warning-soft); color: #92400e; }
+    .badge-danger { background: var(--danger-soft); color: #991b1b; }
+    .badge-info { background: var(--info-soft); color: #1e40af; }
+    .badge-orange { background: var(--primary-soft); color: #9a3412; }
+    .badge-gray { background: #e2e8f0; color: #334155; }
+
+    /* ---------- ORDER CARD ---------- */
+    .order-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--border);
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .order-card.ready {
+      border-color: #fb923c;
+      background: linear-gradient(180deg, #fff7ed 0%, #ffffff 28%);
+    }
+
+    .order-card.transit {
+      border-color: #60a5fa;
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 28%);
+    }
+
+    .order-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .order-id {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .order-time {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .stop-box {
+      border-radius: 13px;
+      padding: 12px 13px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .stop-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stop-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .stop-address {
+      font-size: 0.85rem;
+      color: #334155;
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    .stop-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .items-summary {
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+
+    .item-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 3px 0;
+    }
+
+    .location-box {
+      background: #f0fdf4;
+      border: 1.5px solid #bbf7d0;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .location-box label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #166534;
+      margin-bottom: 7px;
+    }
+
+    .location-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .location-row .form-control {
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .location-saved {
+      margin-top: 7px;
+      font-size: 0.78rem;
+      color: #166534;
+      word-break: break-all;
+    }
+
+    .location-saved a {
+      color: #15803d;
+      font-weight: 700;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .payment-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .payment-amt {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* ---------- STATS / EARNINGS ---------- */
+    .earnings-hero {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #fff;
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .earnings-hero .label {
+      font-size: 0.8rem;
+      opacity: 0.88;
+      font-weight: 600;
+    }
+
+    .earnings-hero .amount {
+      font-size: 2.15rem;
+      font-weight: 800;
+      margin: 6px 0 4px;
+    }
+
+    .earnings-hero .note {
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card .k {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-card .v {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .history-row:last-child {
+      border-bottom: none;
+    }
+
+    /* ---------- ADMIN NOTIF BANNER ---------- */
+    .notif-banner {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      font-size: 0.83rem;
+      color: #1e3a8a;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 680px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      z-index: 40;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .nav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .nav-btn .ico {
+      font-size: 1.25rem;
+      line-height: 1.1;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .nav-dot-badge {
+      position: absolute;
+      top: 4px;
+      right: calc(50% - 24px);
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+    }
+
+    /* ---------- EMPTY STATE ---------- */
+    .empty-state {
+      text-align: center;
+      padding: 46px 20px;
+      color: var(--muted);
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .empty-state .emoji {
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+    }
+
+    /* ---------- MODAL ---------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      z-index: 60;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      border: none;
+      background: #f1f5f9;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-footer .btn {
+      flex: 1;
+    }
+
+    /* ---------- TOAST ---------- */
+    .toast-container {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(86px + env(safe-area-inset-bottom));
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: calc(100% - 28px);
+      max-width: 440px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 13px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      animation: popIn 0.2s ease;
+    }
+
+    .toast.success { background: #065f46; }
+    .toast.error { background: #991b1b; }
+
+    @keyframes popIn {
+      from { transform: translateY(10px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= AUTH SCREEN ================= -->
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-row">
+        <div class="brand-logo">NK</div>
+        <div>
+          <div class="brand-eyebrow">Delivery Partner App</div>
+          <div class="brand-name">New Karnataka Hotel Family Restaurant</div>
+        </div>
+      </div>
+
+      <div class="auth-switch">
+        <button type="button" id="switchLogin" class="active">Sign In</button>
+        <button type="button" id="switchSignup">Join as Partner</button>
+      </div>
+
+      <div id="authError" class="alert alert-error hidden"></div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="rider@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="Enter password" required />
+        </div>
+        <button type="submit" id="loginBtn" class="btn btn-primary btn-lg">Sign In</button>
+      </form>
+
+      <!-- SIGNUP FORM -->
+      <form id="signupForm" class="hidden">
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" class="form-control" placeholder="e.g. Suresh Kumar" required />
+        </div>
+        <div class="form-group">
+          <label for="regPhone">Mobile Number</label>
+          <input type="tel" id="regPhone" class="form-control" placeholder="+91 98765 43210" required />
+        </div>
+        <div class="form-group">
+          <label for="regVehicle">Vehicle Info (Type & Number)</label>
+          <input type="text" id="regVehicle" class="form-control" placeholder="e.g. Bike - KA 01 AB 1234" required />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" class="form-control" placeholder="rider@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Create Password</label>
+          <input type="password" id="regPassword" class="form-control" placeholder="Minimum 6 characters" minlength="6" required />
+        </div>
+        <div class="alert alert-info" style="font-size:0.8rem;">
+          New delivery accounts start with <strong>pending Admin approval</strong> before receiving orders.
+        </div>
+        <button type="submit" id="signupBtn" class="btn btn-primary btn-lg">Create Delivery Account</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= APP SHELL ================= -->
+  <div id="appShell" class="app-shell hidden">
+    <header class="top-header">
+      <div class="header-left">
+        <div class="brand-logo">🛵</div>
+        <div style="min-width:0;">
+          <div class="header-name" id="headerName">Delivery Partner</div>
+          <div class="header-sub" id="headerVehicle">New Karnataka Hotel</div>
+        </div>
+      </div>
+
+      <button type="button" id="dutyToggleBtn" class="duty-toggle" title="Toggle Online / Offline">
+        <span class="dot"></span>
+        <span id="dutyLabel">Offline</span>
+      </button>
+    </header>
+
+    <main class="content">
+      <!-- Approval Banner -->
+      <div id="approvalBanner" class="alert alert-warning hidden"></div>
+
+      <!-- Admin Notification Banner -->
+      <div id="adminNotifBanner" class="notif-banner hidden">
+        <div style="min-width:0;">
+          <strong>📢 Admin:</strong> <span id="adminNotifText"></span>
+          <div style="font-size:0.72rem;color:#3b82f6;margin-top:2px;" id="adminNotifTime"></div>
+        </div>
+        <button class="btn btn-outline btn-sm" id="viewNotifsBtn" style="min-height:32px;padding:4px 10px;">All</button>
+      </div>
+
+      <!-- ===== ORDERS TAB ===== -->
+      <section id="tab-orders" class="tab-panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div>
+            <h2 style="font-size:1.15rem;font-weight:800;">Assigned Orders</h2>
+            <p style="font-size:0.78rem;color:var(--muted);">Pick up, share your live location link, and deliver</p>
+          </div>
+          <span class="badge badge-orange" id="activeCountPill">0 active</span>
+        </div>
+
+        <div id="activeOrdersContainer"></div>
+      </section>
+
+      <!-- ===== EARNINGS TAB ===== -->
+      <section id="tab-earnings" class="tab-panel hidden">
+        <div class="earnings-hero">
+          <div class="label">Estimated Total Earnings (₹40 / delivery)</div>
+          <div class="amount" id="earnTotal">₹0</div>
+          <div class="note" id="earnNote">0 completed deliveries • Orders are prepaid via Online UPI</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="k">Today's Deliveries</div>
+            <div class="v" id="earnTodayCount">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="k">Today's Est. Payout</div>
+            <div class="v" id="earnTodayPayout" style="color:var(--success);">₹0</div>
+          </div>
+          <div class="stat-card">
+            <div class="k">Total Delivered</div>
+            <div class="v" id="earnAllCount">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="k">Order Value Delivered</div>
+            <div class="v" id="earnOrderValue" style="color:var(--primary);">₹0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Completed Deliveries</div>
+            <span class="badge badge-success" id="completedBadge">0 done</span>
+          </div>
+          <div id="deliveredHistoryList"></div>
+        </div>
+      </section>
+
+      <!-- ===== PROFILE TAB ===== -->
+      <section id="tab-profile" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">My Delivery Profile</div>
+            <span id="profileStatusBadge" class="badge badge-warning">Pending</span>
+          </div>
+          <div class="card-body">
+            <form id="profileForm">
+              <div class="form-group">
+                <label for="profName">Full Name</label>
+                <input type="text" id="profName" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="profPhone">Mobile Number</label>
+                <input type="tel" id="profPhone" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="profVehicle">Vehicle Info</label>
+                <input type="text" id="profVehicle" class="form-control" placeholder="e.g. Honda Activa - KA 01 XY 9876" required />
+              </div>
+              <div class="form-group">
+                <label for="profEmail">Email (Read-only)</label>
+                <input type="email" id="profEmail" class="form-control" readonly style="background:#f8fafc;color:var(--muted);" />
+              </div>
+              <button type="submit" id="saveProfileBtn" class="btn btn-primary btn-lg">Save Profile</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body" style="font-size:0.84rem;color:var(--muted);line-height:1.5;">
+            <strong style="color:var(--text);">Payment Mode:</strong> Online Payment Only (Prepaid UPI)<br />
+            Official UPI ID: <strong style="color:var(--primary);word-break:break-all;">ppr.11213.20042023.00006301@cnrb</strong><br />
+            <em>Do not collect cash from customers.</em>
+          </div>
+        </div>
+
+        <button type="button" id="logoutBtn" class="btn btn-outline btn-lg" style="color:var(--danger);border-color:#fecaca;">
+          Sign Out
+        </button>
+      </section>
+    </main>
+
+    <!-- Bottom Mobile Navigation -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button type="button" class="nav-btn active" data-tab="orders">
+        <span class="ico">📦</span>
+        <span>Orders</span>
+        <span class="nav-dot-badge hidden" id="navOrderBadge">0</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="earnings">
+        <span class="ico">💰</span>
+        <span>Earnings</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="profile">
+        <span class="ico">👤</span>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ================= MODAL ================= -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modalTitle">Confirm</h3>
+        <button id="modalClose" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- ================= TOASTS ================= -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      get,
+      set,
+      update,
+      query,
+      orderByChild,
+      equalTo
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+
+    // 🔧 REPLACE WITH YOUR FIREBASE PROJECT CONFIG
+    const firebaseConfig = {
+  apiKey: "AIzaSyCAB3X6Yp7ZdrljRO8jYpznPuskQWw5zcw",
+  authDomain: "nkh01-40207.firebaseapp.com",
+  databaseURL: "https://nkh01-40207-default-rtdb.firebaseio.com",
+  projectId: "nkh01-40207",
+  storageBucket: "nkh01-40207.firebasestorage.app",
+  messagingSenderId: "1029266918427",
+  appId: "1:1029266918427:web:e74c4076a2048910e47cbe"
+};
+
+    const ESTIMATED_PAYOUT_PER_DELIVERY = 40; // INR estimate shown in Earnings summary
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    const state = {
+      user: null,
+      profile: null,
+      orders: {},
+      notifications: {},
+      restaurantCache: {},
+      isSigningUp: false,
+      unsubs: []
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    // ---------- HELPERS ----------
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function sanitizePhone(phone) {
+      return String(phone || "").replace(/[^\d+]/g, "");
+    }
+
+    function isHttpUrl(url) {
+      return /^https?:\/\/\S+/i.test(String(url || "").trim());
+    }
+
+    function formatCurrency(val) {
+      const n = Number(val) || 0;
+      return "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+    }
+
+    function formatDate(ts) {
+      if (!ts) return "—";
+      const d = new Date(typeof ts === "number" ? ts : String(ts));
+      if (Number.isNaN(d.getTime())) return "—";
+      return d.toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function getTimestampMs(val) {
+      if (!val) return 0;
+      if (typeof val === "number") return val;
+      const p = Date.parse(val);
+      return Number.isNaN(p) ? 0 : p;
+    }
+
+    function isSameDay(ts) {
+      if (!ts) return false;
+      const d = new Date(getTimestampMs(ts));
+      const now = new Date();
+      return (
+        d.getFullYear() === now.getFullYear() &&
+        d.getMonth() === now.getMonth() &&
+        d.getDate() === now.getDate()
+      );
+    }
+
+    function normalizeItems(items) {
+      if (!items) return [];
+      if (Array.isArray(items)) return items.filter(Boolean);
+      return Object.values(items).filter(Boolean);
+    }
+
+    function getStatusBadge(status) {
+      const s = String(status || "PLACED").toUpperCase();
+      const map = {
+        PLACED: "badge-gray",
+        ACCEPTED: "badge-info",
+        PREPARING: "badge-warning",
+        READY_FOR_PICKUP: "badge-orange",
+        PICKED_UP: "badge-info",
+        OUT_FOR_DELIVERY: "badge-warning",
+        DELIVERED: "badge-success",
+        CANCELLED: "badge-danger"
+      };
+      return `<span class="badge ${map[s] || "badge-gray"}">${escapeHtml(s.replaceAll("_", " "))}</span>`;
+    }
+
+    function showToast(msg, type = "") {
+      const t = document.createElement("div");
+      t.className = `toast ${type}`;
+      t.textContent = msg;
+      $("toastContainer").appendChild(t);
+      setTimeout(() => t.remove(), 3200);
+    }
+
+    function openModal(title, bodyHtml, footerHtml = "") {
+      $("modalTitle").textContent = title;
+      $("modalBody").innerHTML = bodyHtml;
+      $("modalFooter").innerHTML = footerHtml || `<button class="btn btn-outline" data-close-modal="true">Close</button>`;
+      $("modalBackdrop").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      $("modalBackdrop").classList.add("hidden");
+    }
+
+    function confirmAction(title, msg, confirmLabel, btnClass, onConfirm) {
+      openModal(
+        title,
+        `<p style="color:#334155;line-height:1.55;font-size:0.94rem;">${escapeHtml(msg)}</p>`,
+        `
+          <button class="btn btn-outline" data-close-modal="true">Cancel</button>
+          <button class="btn ${btnClass}" id="confirmYesBtn">${escapeHtml(confirmLabel)}</button>
+        `
+      );
+      $("confirmYesBtn").addEventListener("click", async () => {
+        $("confirmYesBtn").disabled = true;
+        try {
+          await onConfirm();
+          closeModal();
+        } catch (err) {
+          showToast(err.message || "Action failed", "error");
+          $("confirmYesBtn").disabled = false;
+        }
+      });
+    }
+
+    function getAuthError(err) {
+      const map = {
+        "auth/invalid-credential": "Invalid email or password.",
+        "auth/invalid-email": "Please enter a valid email address.",
+        "auth/email-already-in-use": "This email is already registered.",
+        "auth/weak-password": "Password must be at least 6 characters.",
+        "auth/user-not-found": "No delivery account found with this email.",
+        "auth/wrong-password": "Incorrect password.",
+        "auth/too-many-requests": "Too many attempts. Please wait and try again."
+      };
+      return map[err?.code] || err?.message || "Authentication failed.";
+    }
+
+    function showAuthError(msg) {
+      const el = $("authError");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    // ---------- AUTH SWITCH ----------
+    $("switchLogin").addEventListener("click", () => {
+      $("switchLogin").classList.add("active");
+      $("switchSignup").classList.remove("active");
+      $("loginForm").classList.remove("hidden");
+      $("signupForm").classList.add("hidden");
+      $("authError").classList.add("hidden");
+    });
+
+    $("switchSignup").addEventListener("click", () => {
+      $("switchSignup").classList.add("active");
+      $("switchLogin").classList.remove("active");
+      $("signupForm").classList.remove("hidden");
+      $("loginForm").classList.add("hidden");
+      $("authError").classList.add("hidden");
+    });
+
+    // ---------- LOGIN ----------
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("authError").classList.add("hidden");
+      const btn = $("loginBtn");
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
+      } catch (err) {
+        showAuthError(getAuthError(err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sign In";
+      }
+    });
+
+    // ---------- SIGNUP ----------
+    $("signupForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("authError").classList.add("hidden");
+      const btn = $("signupBtn");
+      btn.disabled = true;
+      btn.textContent = "Creating account...";
+      state.isSigningUp = true;
+
+      try {
+        const email = $("regEmail").value.trim();
+        const password = $("regPassword").value;
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        const uid = cred.user.uid;
+
+        const profileData = {
+          name: $("regName").value.trim(),
+          email,
+          phone: $("regPhone").value.trim(),
+          vehicle: $("regVehicle").value.trim(),
+          approved: false,
+          online: false,
+          createdAt: Date.now()
+        };
+
+        await set(ref(db, `deliveryPartners/${uid}`), profileData);
+        state.isSigningUp = false;
+        state.profile = profileData;
+        mountApp(cred.user);
+        showToast("Account created! Waiting for Admin approval.", "success");
+      } catch (err) {
+        state.isSigningUp = false;
+        showAuthError(getAuthError(err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Create Delivery Account";
+      }
+    });
+
+    // ---------- LOGOUT ----------
+    $("logoutBtn").addEventListener("click", async () => {
+      try {
+        if (state.user && state.profile?.online) {
+          await update(ref(db, `deliveryPartners/${state.user.uid}`), { online: false });
+        }
+      } catch {}
+      await signOut(auth);
+      showToast("Signed out");
+    });
+
+    // ---------- AUTH STATE ----------
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        detachListeners();
+        state.user = null;
+        state.profile = null;
+        $("appShell").classList.add("hidden");
+        $("authScreen").classList.remove("hidden");
+        return;
+      }
+
+      if (state.isSigningUp) return;
+
+      try {
+        const snap = await get(ref(db, `deliveryPartners/${user.uid}`));
+        if (!snap.exists()) {
+          await signOut(auth);
+          showAuthError("This account is not registered as a Delivery Partner.");
+          return;
+        }
+        state.profile = snap.val();
+        mountApp(user);
+      } catch (err) {
+        showAuthError(err.message || "Failed to load profile.");
+        await signOut(auth);
+      }
+    });
+
+    function detachListeners() {
+      state.unsubs.forEach((u) => {
+        try { u(); } catch {}
+      });
+      state.unsubs = [];
+    }
+
+    function mountApp(user) {
+      state.user = user;
+      $("authScreen").classList.add("hidden");
+      $("appShell").classList.remove("hidden");
+      detachListeners();
+
+      const uid = user.uid;
+
+      // Profile listener
+      state.unsubs.push(
+        onValue(ref(db, `deliveryPartners/${uid}`), (snap) => {
+          state.profile = snap.val() || {};
+          renderProfile();
+        })
+      );
+
+      // Assigned orders listener
+      const ordersQ = query(ref(db, "orders"), orderByChild("deliveryUid"), equalTo(uid));
+      state.unsubs.push(
+        onValue(
+          ordersQ,
+          async (snap) => {
+            state.orders = snap.val() || {};
+            await hydrateRestaurants();
+            renderOrders();
+            renderEarnings();
+          },
+          (err) => {
+            console.error("Orders error:", err);
+            showToast("Unable to load assigned orders.", "error");
+          }
+        )
+      );
+
+      // Admin notifications
+      state.unsubs.push(
+        onValue(ref(db, "admin/notifications"), (snap) => {
+          state.notifications = snap.val() || {};
+          renderNotifBanner();
+        })
+      );
+    }
+
+    async function hydrateRestaurants() {
+      const ids = new Set();
+      Object.values(state.orders).forEach((o) => {
+        if (o?.restaurantId && !state.restaurantCache[o.restaurantId]) {
+          ids.add(o.restaurantId);
+        }
+      });
+      if (!ids.size) return;
+
+      await Promise.all(
+        [...ids].map(async (rid) => {
+          try {
+            const snap = await get(ref(db, `restaurants/${rid}`));
+            if (snap.exists()) state.restaurantCache[rid] = snap.val();
+          } catch {}
+        })
+      );
+    }
+
+    // ---------- ONLINE/OFFLINE TOGGLE ----------
+    $("dutyToggleBtn").addEventListener("click", async () => {
+      const p = state.profile || {};
+      if (p.approved !== true) {
+        showToast("Admin approval required before going online.", "error");
+        return;
+      }
+      const nextOnline = p.online !== true;
+      try {
+        await update(ref(db, `deliveryPartners/${state.user.uid}`), { online: nextOnline });
+        showToast(nextOnline ? "You are now ONLINE 🟢" : "You are now OFFLINE", nextOnline ? "success" : "");
+      } catch (err) {
+        showToast(err.message || "Failed to update status", "error");
+      }
+    });
+
+    // ---------- RENDER: PROFILE ----------
+    function renderProfile() {
+      const p = state.profile || {};
+      $("headerName").textContent = p.name || "Delivery Partner";
+      $("headerVehicle").textContent = p.vehicle || "New Karnataka Hotel";
+
+      $("profName").value = p.name || "";
+      $("profPhone").value = p.phone || "";
+      $("profVehicle").value = p.vehicle || "";
+      $("profEmail").value = p.email || state.user?.email || "";
+
+      const isOnline = p.approved === true && p.online === true;
+      const dutyBtn = $("dutyToggleBtn");
+      dutyBtn.classList.toggle("online", isOnline);
+      $("dutyLabel").textContent = isOnline ? "Online" : "Offline";
+
+      const badge = $("profileStatusBadge");
+      const banner = $("approvalBanner");
+
+      if (p.approved === true) {
+        badge.className = "badge badge-success";
+        badge.textContent = "Approved";
+        banner.classList.add("hidden");
+      } else if (p.rejected === true) {
+        badge.className = "badge badge-danger";
+        badge.textContent = "Not Approved";
+        banner.className = "alert alert-error";
+        banner.innerHTML = `<strong>Account Not Approved:</strong> Please contact the New Karnataka Hotel Admin for details.`;
+      } else {
+        badge.className = "badge badge-warning";
+        badge.textContent = "Pending Approval";
+        banner.className = "alert alert-warning";
+        banner.innerHTML = `<strong>⏳ Waiting for Admin Approval:</strong> Once approved, you can toggle <strong>Online</strong> and receive delivery assignments.`;
+      }
+    }
+
+    // ---------- RENDER: NOTIFICATIONS ----------
+    function renderNotifBanner() {
+      const list = Object.entries(state.notifications)
+        .map(([id, n]) => ({ id, ...n }))
+        .sort((a, b) => getTimestampMs(b.createdAt) - getTimestampMs(a.createdAt));
+
+      const banner = $("adminNotifBanner");
+      if (!list.length) {
+        banner.classList.add("hidden");
+        return;
+      }
+      $("adminNotifText").textContent = list[0].message || "";
+      $("adminNotifTime").textContent = formatDate(list[0].createdAt);
+      banner.classList.remove("hidden");
+    }
+
+    $("viewNotifsBtn").addEventListener("click", () => {
+      const list = Object.entries(state.notifications)
+        .map(([id, n]) => ({ id, ...n }))
+        .sort((a, b) => getTimestampMs(b.createdAt) - getTimestampMs(a.createdAt));
+
+      openModal(
+        "Admin Announcements",
+        list.length
+          ? list.map((n) => `
+            <div style="padding:12px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;">
+              <div style="font-size:0.9rem;white-space:pre-wrap;line-height:1.45;">${escapeHtml(n.message || "")}</div>
+              <div style="font-size:0.74rem;color:var(--muted);margin-top:5px;">${formatDate(n.createdAt)}</div>
+            </div>
+          `).join("")
+          : `<div style="text-align:center;color:var(--muted);padding:20px;">No announcements yet.</div>`
+      );
+    });
+
+    // ---------- RENDER: ACTIVE ORDERS ----------
+    function renderOrders() {
+      const active = Object.entries(state.orders)
+        .map(([id, o]) => ({ id, ...o }))
+        .filter((o) => {
+          const s = String(o.status || "").toUpperCase();
+          return s !== "DELIVERED" && s !== "CANCELLED";
+        })
+        .sort((a, b) => getTimestampMs(b.createdAt) - getTimestampMs(a.createdAt));
+
+      $("activeCountPill").textContent = `${active.length} active`;
+      const navBadge = $("navOrderBadge");
+      navBadge.textContent = active.length;
+      navBadge.classList.toggle("hidden", active.length === 0);
+
+      const container = $("activeOrdersContainer");
+      if (!active.length) {
+        const isOnline = state.profile?.approved === true && state.profile?.online === true;
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="emoji">${isOnline ? "🛵" : "😴"}</div>
+            <div style="font-weight:800;font-size:1.02rem;color:var(--text);">
+              ${isOnline ? "No active orders assigned right now" : "You are currently offline"}
+            </div>
+            <div style="font-size:0.86rem;margin-top:6px;">
+              ${isOnline
+                ? "Stay online! Assigned orders from Admin will appear here instantly."
+                : "Tap the status toggle at the top right to go online and receive deliveries."
+              }
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = active.map((o) => {
+        const s = String(o.status || "PLACED").toUpperCase();
+        const rest = state.restaurantCache[o.restaurantId] || {};
+        const items = normalizeItems(o.items);
+        const custPhone = sanitizePhone(o.phone);
+        const restPhone = sanitizePhone(rest.contact);
+        const cardClass = s === "READY_FOR_PICKUP" ? "ready" : (s === "PICKED_UP" || s === "OUT_FOR_DELIVERY") ? "transit" : "";
+
+        let actionButtonsHtml = "";
+        if (s === "READY_FOR_PICKUP") {
+          actionButtonsHtml = `
+            <button type="button" class="btn btn-primary btn-lg" data-action="set-status" data-id="${escapeHtml(o.id)}" data-status="PICKED_UP">
+              📦 Mark Picked Up
+            </button>
+          `;
+        } else if (s === "PICKED_UP") {
+          actionButtonsHtml = `
+            <button type="button" class="btn btn-info btn-lg" data-action="set-status" data-id="${escapeHtml(o.id)}" data-status="OUT_FOR_DELIVERY">
+              🛵 Out for Delivery
+            </button>
+            <button type="button" class="btn btn-success btn-lg" data-action="deliver-order" data-id="${escapeHtml(o.id)}">
+              ✅ Mark Delivered
+            </button>
+          `;
+        } else if (s === "OUT_FOR_DELIVERY") {
+          actionButtonsHtml = `
+            <button type="button" class="btn btn-success btn-lg" data-action="deliver-order" data-id="${escapeHtml(o.id)}">
+              ✅ Mark Delivered
+            </button>
+          `;
+        } else {
+          actionButtonsHtml = `
+            <div class="alert alert-warning" style="margin-bottom:0;text-align:center;font-weight:600;">
+              ⏳ Waiting for restaurant to mark Ready for Pickup
+            </div>
+            <button type="button" class="btn btn-outline btn-lg" data-action="set-status" data-id="${escapeHtml(o.id)}" data-status="PICKED_UP">
+              📦 Picked Up Early
+            </button>
+          `;
+        }
+
+        const currentLocHtml = o.locationLink
+          ? (isHttpUrl(o.locationLink)
+            ? `<div class="location-saved">Shared: <a href="${escapeHtml(o.locationLink)}" target="_blank" rel="noopener noreferrer">${escapeHtml(o.locationLink)}</a></div>`
+            : `<div class="location-saved">Shared: <strong>${escapeHtml(o.locationLink)}</strong></div>`)
+          : "";
+
+        return `
+          <article class="order-card ${cardClass}">
+            <div class="order-head">
+              <div>
+                <div class="order-id">Order #${escapeHtml(o.id.slice(-8))}</div>
+                <div class="order-time">Assigned • ${formatDate(o.createdAt)}</div>
+              </div>
+              ${getStatusBadge(s)}
+            </div>
+
+            <!-- Pickup Stop -->
+            <div class="stop-box">
+              <div class="stop-label">1. Pickup From Restaurant</div>
+              <div class="stop-title">${escapeHtml(rest.name || "New Karnataka Hotel Partner")}</div>
+              <div class="stop-address">${escapeHtml(rest.address || "Check with restaurant partner")}</div>
+              ${restPhone ? `
+                <div class="stop-actions">
+                  <a href="tel:${escapeHtml(restPhone)}" class="btn btn-outline btn-sm">📞 Call Restaurant</a>
+                </div>
+              ` : ""}
+            </div>
+
+            <!-- Drop Stop -->
+            <div class="stop-box" style="background:#fff7ed;border-color:#fed7aa;">
+              <div class="stop-label" style="color:#9a3412;">2. Deliver To Customer</div>
+              <div class="stop-title">${escapeHtml(o.customerName || "Customer")}</div>
+              <div class="stop-address">${escapeHtml(o.address || "Address not provided")}</div>
+              <div class="stop-actions">
+                ${custPhone ? `<a href="tel:${escapeHtml(custPhone)}" class="btn btn-primary btn-sm">📞 Call ${escapeHtml(o.phone)}</a>` : ""}
+              </div>
+            </div>
+
+            <!-- Order Items -->
+            <div class="items-summary">
+              <div style="font-size:0.74rem;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:4px;">Items (${items.length})</div>
+              ${items.length
+                ? items.map((it) => `
+                  <div class="item-line">
+                    <span><strong>${Number(it.qty || it.quantity || 1)}×</strong> ${escapeHtml(it.name || "Item")}</span>
+                    <span style="color:var(--muted);">${formatCurrency((Number(it.price) || 0) * Number(it.qty || it.quantity || 1))}</span>
+                  </div>
+                `).join("")
+                : `<div style="color:var(--muted);">No item details available.</div>`
+              }
+            </div>
+
+            <!-- Manual Location Link Field -->
+            <div class="location-box">
+              <label for="loc-${escapeHtml(o.id)}">📍 Share Manual Location Link (Google Maps / Live Link)</label>
+              <div class="location-row">
+                <input type="text" id="loc-${escapeHtml(o.id)}" class="form-control" placeholder="Paste Google Maps / location link..." value="${escapeHtml(o.locationLink || "")}" />
+                <button type="button" class="btn btn-success btn-sm" data-action="save-location" data-id="${escapeHtml(o.id)}">Send</button>
+              </div>
+              ${currentLocHtml}
+            </div>
+
+            <!-- Payment info -->
+            <div class="payment-strip">
+              <div>
+                <div style="font-size:0.76rem;color:var(--muted);font-weight:600;">Payment Status</div>
+                <span class="badge badge-success" style="margin-top:3px;">✓ Prepaid via UPI Online</span>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.72rem;color:var(--muted);">Order Value</div>
+                <div class="payment-amt">${formatCurrency(o.totalAmount)}</div>
+              </div>
+            </div>
+
+            <!-- Big Action Buttons -->
+            <div class="action-stack">
+              ${actionButtonsHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // ---------- RENDER: EARNINGS ----------
+    function renderEarnings() {
+      const delivered = Object.entries(state.orders)
+        .map(([id, o]) => ({ id, ...o }))
+        .filter((o) => String(o.status || "").toUpperCase() === "DELIVERED")
+        .sort((a, b) => getTimestampMs(b.updatedAt || b.createdAt) - getTimestampMs(a.updatedAt || a.createdAt));
+
+      const todayDelivered = delivered.filter((o) => isSameDay(o.updatedAt || o.createdAt));
+      const totalOrderVal = delivered.reduce((sum, o) => sum + (Number(o.totalAmount) || 0), 0);
+
+      const estTotal = delivered.length * ESTIMATED_PAYOUT_PER_DELIVERY;
+      const estToday = todayDelivered.length * ESTIMATED_PAYOUT_PER_DELIVERY;
+
+      $("earnTotal").textContent = formatCurrency(estTotal);
+      $("earnNote").textContent = `${delivered.length} completed deliveries • Orders prepaid via Online UPI`;
+      $("earnTodayCount").textContent = todayDelivered.length;
+      $("earnTodayPayout").textContent = formatCurrency(estToday);
+      $("earnAllCount").textContent = delivered.length;
+      $("earnOrderValue").textContent = formatCurrency(totalOrderVal);
+      $("completedBadge").textContent = `${delivered.length} done`;
+
+      const listEl = $("deliveredHistoryList");
+      if (!delivered.length) {
+        listEl.innerHTML = `<div style="text-align:center;color:var(--muted);padding:28px 16px;">No completed deliveries yet.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = delivered.map((o) => {
+        const rest = state.restaurantCache[o.restaurantId] || {};
+        return `
+          <div class="history-row">
+            <div style="min-width:0;">
+              <div style="font-weight:700;font-size:0.9rem;">Order #${escapeHtml(o.id.slice(-8))} • ${escapeHtml(rest.name || "Restaurant")}</div>
+              <div style="font-size:0.76rem;color:var(--muted);margin-top:2px;">${formatDate(o.updatedAt || o.createdAt)} • Order ${formatCurrency(o.totalAmount)}</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div style="font-weight:800;color:var(--success);">+${formatCurrency(ESTIMATED_PAYOUT_PER_DELIVERY)}</div>
+              <div style="font-size:0.7rem;color:var(--muted);">est. fee</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ---------- SAVE PROFILE ----------
+    $("profileForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = $("saveProfileBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      try {
+        await update(ref(db, `deliveryPartners/${state.user.uid}`), {
+          name: $("profName").value.trim(),
+          phone: $("profPhone").value.trim(),
+          vehicle: $("profVehicle").value.trim()
+        });
+        showToast("Profile saved!", "success");
+      } catch (err) {
+        showToast(err.message || "Failed to save profile", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Profile";
+      }
+    });
+
+    // ---------- BOTTOM NAV ----------
+    $("bottomNav").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-tab]");
+      if (!btn) return;
+      const tab = btn.dataset.tab;
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("hidden", p.id !== `tab-${tab}`));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // ---------- GLOBAL ACTION HANDLER ----------
+    document.addEventListener("click", async (e) => {
+      const target = e.target.closest("[data-action], [data-close-modal]");
+      if (!target) return;
+
+      if (target.dataset.closeModal) {
+        closeModal();
+        return;
+      }
+
+      const action = target.dataset.action;
+      const id = target.dataset.id;
+
+      try {
+        if (action === "set-status") {
+          const nextStatus = target.dataset.status;
+          target.disabled = true;
+          await update(ref(db, `orders/${id}`), {
+            status: nextStatus,
+            updatedAt: Date.now()
+          });
+          showToast(`Status updated: ${nextStatus.replaceAll("_", " ")}`, "success");
+        } else if (action === "deliver-order") {
+          confirmAction(
+            "Complete Delivery?",
+            `Confirm that order #${id.slice(-8)} has been handed to the customer?`,
+            "Yes, Delivered",
+            "btn-success",
+            async () => {
+              await update(ref(db, `orders/${id}`), {
+                status: "DELIVERED",
+                updatedAt: Date.now()
+              });
+              showToast("Great job! Order delivered 🎉", "success");
+            }
+          );
+        } else if (action === "save-location") {
+          const input = $(`loc-${id}`);
+          const link = input ? input.value.trim() : "";
+          if (!link) {
+            showToast("Please paste a location link first.", "error");
+            return;
+          }
+          target.disabled = true;
+          await update(ref(db, `orders/${id}`), {
+            locationLink: link,
+            updatedAt: Date.now()
+          });
+          showToast("Location link shared with customer!", "success");
+          target.disabled = false;
+        }
+      } catch (err) {
+        showToast(err.message || "Update failed", "error");
+        target.disabled = false;
+      }
+    });
+
+    $("modalClose").addEventListener("click", closeModal);
+    $("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target === $("modalBackdrop")) closeModal();
+    });
+  </script>
+</body>
+</html>

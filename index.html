@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#166534">
+  <meta name="description" content="New Karnataka Hotel Family Restaurant - choose your portal.">
+  <title>New Karnataka Hotel | Welcome</title>
+  <style>
+    :root { --green:#166534; --cream:#fffdf7; --ink:#17221b; --muted:#647067; --line:#e5e9e3; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+      color:var(--ink); background:radial-gradient(circle at top right,rgba(34,197,94,.12),transparent 34rem),linear-gradient(180deg,#f7fbf5,var(--cream));
+    }
+    .wrap { width:min(100% - 32px,980px); margin:0 auto; padding:32px 0 24px; }
+    header { text-align:center; padding:24px 12px 30px; }
+    .logo { width:76px; height:76px; margin:0 auto 14px; display:grid; place-items:center; border-radius:24px; color:white; background:linear-gradient(145deg,#22a34a,#14532d); font-size:29px; font-weight:800; letter-spacing:-2px; box-shadow:0 12px 28px rgba(22,101,52,.2); }
+    h1 { margin:0; font-size:clamp(27px,6vw,42px); line-height:1.12; letter-spacing:-.8px; }
+    .subtitle { margin:10px 0 0; color:var(--muted); font-size:15px; }
+    .notice { max-width:650px; margin:0 auto 24px; padding:13px 16px; text-align:center; border:1px solid #d8eadb; border-radius:14px; background:#f0f9f1; color:#285b35; font-size:13px; line-height:1.5; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .card { display:flex; align-items:center; gap:15px; min-height:112px; padding:20px; color:inherit; text-decoration:none; background:white; border:1px solid var(--line); border-radius:20px; box-shadow:0 5px 18px rgba(20,45,25,.045); transition:transform .18s,box-shadow .18s,border-color .18s; }
+    .card:hover,.card:focus-visible { transform:translateY(-3px); border-color:#a7d4ad; box-shadow:0 12px 26px rgba(20,45,25,.09); outline:none; }
+    .icon { flex:0 0 56px; width:56px; height:56px; display:grid; place-items:center; border-radius:17px; font-size:27px; }
+    .admin .icon { background:#e9edff; } .customer .icon { background:#e5f7e9; } .restaurant .icon { background:#fff0df; } .delivery .icon { background:#f2eaff; }
+    .copy { min-width:0; flex:1; } .copy strong { display:block; font-size:17px; line-height:1.3; } .copy span { display:block; margin-top:5px; color:var(--muted); font-size:13px; }
+    .arrow { color:#7a887d; font-size:23px; }
+    footer { padding:28px 8px 8px; text-align:center; color:var(--muted); font-size:12px; }
+    @media(max-width:560px) { .wrap { width:min(100% - 24px,460px); padding-top:18px; } header { padding:20px 8px 24px; } .grid { grid-template-columns:1fr; gap:12px; } .card { min-height:96px; padding:16px; border-radius:17px; } .icon { width:52px; height:52px; flex-basis:52px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="logo" aria-hidden="true">NK</div>
+      <h1>New Karnataka Hotel</h1>
+      <p class="subtitle">Family Restaurant · Welcome</p>
+    </header>
+    <div class="notice">Select your portal below. Each panel has its own sign-in or registration screen.</div>
+    <nav class="grid" aria-label="Choose a portal">
+      <a class="card admin" href="Admin.html"><span class="icon" aria-hidden="true">🛡️</span><span class="copy"><strong>Admin Panel</strong><span>Manage orders, partners and reports</span></span><span class="arrow" aria-hidden="true">›</span></a>
+      <a class="card customer" href="Customer.html"><span class="icon" aria-hidden="true">🛒</span><span class="copy"><strong>Customer Panel</strong><span>Browse menu and place orders</span></span><span class="arrow" aria-hidden="true">›</span></a>
+      <a class="card restaurant" href="Restaurant.html"><span class="icon" aria-hidden="true">🍽️</span><span class="copy"><strong>Restaurant Partner</strong><span>Manage menu and incoming orders</span></span><span class="arrow" aria-hidden="true">›</span></a>
+      <a class="card delivery" href="Delivery.html"><span class="icon" aria-hidden="true">🛵</span><span class="copy"><strong>Delivery Partner</strong><span>View assigned orders and deliveries</span></span><span class="arrow" aria-hidden="true">›</span></a>
+    </nav>
+    <footer>© <span id="year"></span> New Karnataka Hotel Family Restaurant</footer>
+  </main>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
