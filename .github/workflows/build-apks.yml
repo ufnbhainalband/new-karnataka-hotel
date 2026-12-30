@@ -1,0 +1,72 @@
+name: Build separate panel APKs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Generate Gradle wrapper
+        run: gradle wrapper --gradle-version 8.12.1
+
+      - name: Prepare flavor assets
+        run: |
+          mkdir -p app/src/customer/assets app/src/restaurant/assets app/src/delivery/assets
+          cp Customer.html app/src/customer/assets/Customer.html
+          cp Restaurant.html app/src/restaurant/assets/Restaurant.html
+          cp Delivery.html app/src/delivery/assets/Delivery.html
+          cp favicon.png app/src/customer/assets/favicon.png
+          cp favicon.png app/src/restaurant/assets/favicon.png
+          cp favicon.png app/src/delivery/assets/favicon.png
+
+      - name: Build Customer APK
+        run: ./gradlew assembleCustomerDebug
+
+      - name: Build Restaurant APK
+        run: ./gradlew assembleRestaurantDebug
+
+      - name: Build Delivery APK
+        run: ./gradlew assembleDeliveryDebug
+
+      - name: Upload Customer APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Customer-APK
+          path: app/build/outputs/apk/customer/debug/app-customer-debug.apk
+          if-no-files-found: error
+
+      - name: Upload Restaurant APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Restaurant-APK
+          path: app/build/outputs/apk/restaurant/debug/app-restaurant-debug.apk
+          if-no-files-found: error
+
+      - name: Upload Delivery APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Delivery-APK
+          path: app/build/outputs/apk/delivery/debug/app-delivery-debug.apk
+          if-no-files-found: error
